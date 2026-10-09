@@ -119,6 +119,7 @@ Set these up on devnet first and make each one fire once on purpose (LAUNCH.md, 
 | Upgrade authority changed | The authority is not the address you expect | Page, immediately | `monitor.mjs --expect-authority <vault address or none>`, every minute |
 | Program bytes changed | `verify-market.mjs --so` fails `binary-hash` | Page | Run `verify-market.mjs` with the audited `--so` once a day. The monitor reads only the authority, to stay light on the RPC |
 | Vault deficit | `vault-solvent` fails, or `vaultDeficitLamports` is above 0 | Page, treat as an incident | The monitor and the health endpoint both check |
+| Chain stalled, or its clock far from this host | `chain-producing` fails (no new slots in four seconds), or `chain-clock` fails (default limit 120 s; `--max-chain-lag-seconds`; not compared on localnet). Round checks cannot see this, because a stalled clock never expires a round | Page |
 | Round unsettled | `keeper-settling` fails, or health reports the overdue problem | Page | The monitor and the health endpoint both check |
 | RPC errors | Error rate or latency above your provider norm | Warn | The provider dashboard, plus the server log lines `Chain read failed` |
 | Certificate or DNS | Expiry in under 14 days | Warn | Caddy renews by itself. Alert on the expiry anyway |

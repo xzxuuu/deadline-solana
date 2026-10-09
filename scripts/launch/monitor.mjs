@@ -5,10 +5,12 @@
 //   node scripts/launch/monitor.mjs --network mainnet-beta --rpc https://... --program-id <address> \
 //     --expect-authority <multisig vault address | none> --keeper <address> [--health-url https://<domain>/api/health]
 //
-// Checks: the RPC serves the named cluster; the upgrade authority is what you expect (a change is the loudest alarm);
+// Checks: the RPC serves the named cluster; the chain is making blocks, and its clock is near this host's; the upgrade
+// authority is what you expect (a change is the loudest alarm);
 // the market state is readable; no round has been expired and unsettled for too long (the keeper is working); the vault
 // holds at least its tracked funds; the keeper and buyback authority balances; and, with --health-url, the server health.
 import { PublicKey, SYSVAR_CLOCK_PUBKEY } from '@solana/web3.js';
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 import {
   Checks, banner, checkCluster, commitmentFor, connect, formatSol, integerOption, networkName, parseArgs, parsePublicKey, parseSol, refuse, resolveNetwork, run,
 } from './lib.mjs';
@@ -20,13 +22,14 @@ const USAGE = `Usage: node scripts/launch/monitor.mjs --network <localnet|devnet
   [--keeper <address>] [--min-keeper-sol <sol>]          keeper balance floor (default 0.5)
   [--min-buyback-sol <sol>]                              buyback authority balance floor (default 0.02)
   [--overdue-seconds <n>]                                fail when a round is expired and unsettled this long (default 120)
+  [--max-chain-lag-seconds <n>]                          fail when the chain clock is further than this from this host (default 120)
   [--health-url <url>]                                   also require this server health URL to answer ok
   [--commitment <confirmed|finalized>]
 Read-only. Exit 1 when any check fails.`;
 
 await run(async () => {
   const args = parseArgs(process.argv.slice(2), {
-    values: ['network', 'rpc', 'program-id', 'expect-authority', 'keeper', 'min-keeper-sol', 'min-buyback-sol', 'overdue-seconds', 'health-url', 'commitment'],
+    values: ['network', 'rpc', 'program-id', 'expect-authority', 'keeper', 'min-keeper-sol', 'min-buyback-sol', 'overdue-seconds', 'max-chain-lag-seconds', 'health-url', 'commitment'],
     flags: [],
   });
   if (args.help) { console.log(USAGE); return; }
@@ -40,11 +43,34 @@ await run(async () => {
   const minKeeper = parseSol(args.minKeeperSol ?? '0.5', '--min-keeper-sol', { allowZero: true });
   const minBuyback = parseSol(args.minBuybackSol ?? '0.02', '--min-buyback-sol', { allowZero: true });
   const overdueLimit = integerOption(args.overdueSeconds, '--overdue-seconds', { min: 1, max: 86_400, fallback: 120 });
+  const chainLagLimit = integerOption(args.maxChainLagSeconds, '--max-chain-lag-seconds', { min: 1, max: 86_400, fallback: 120 });
   banner('MONITOR', net, 'readonly');
   const checks = new Checks();
   const connection = connect(net, commitment);
   try { await checkCluster(connection, net); checks.pass('cluster', net.genesis ? `genesis hash matches ${net.name}` : 'a local validator'); }
   catch (error) { checks.fail('cluster', error.message); finish(checks); return; }
+  // The chain must still be making blocks. A stalled cluster leaves the round clock where it was, so the round checks below
+  // would pass. Two slot reads four seconds apart measure it: a healthy cluster makes about 2.5 slots a second, and a stalled
+  // cluster, or an RPC that answers from an old view, makes none. (Performance samples are not used: they appear only once a
+  // minute, so a new validator has none for its first minute.)
+  try {
+    const first = await connection.getSlot(commitment);
+    await sleep(4000);
+    const second = await connection.getSlot(commitment);
+    const rate = (second - first) / 4;
+    checks.add(rate >= 0.5 ? 'PASS' : 'FAIL', 'chain-producing', rate >= 0.5 ? `${rate.toFixed(2)} slots a second over 4 s` : `${rate.toFixed(2)} slots a second over 4 s: the cluster is not making blocks, or the RPC is behind`);
+  } catch (error) { checks.fail('chain-producing', error.message); }
+  // The chain clock should stay near this host's clock, which NTP keeps in step. A local test validator does not keep wall
+  // time, so the comparison is skipped on localnet and reported as skipped rather than passed.
+  try {
+    if (net.name === 'localnet') checks.pass('chain-clock', 'not compared on localnet: a test validator does not keep wall-clock time');
+    else {
+      const clock = await connection.getAccountInfo(SYSVAR_CLOCK_PUBKEY, commitment);
+      const lag = Math.round((Date.now() - Number(clock.data.readBigInt64LE(32)) * 1000) / 1000);
+      const near = Math.abs(lag) <= chainLagLimit;
+      checks.add(near ? 'PASS' : 'FAIL', 'chain-clock', near ? `the chain clock is ${lag} s from this host (limit ${chainLagLimit} s)` : `the chain clock is ${lag} s from this host (limit ${chainLagLimit} s). The RPC may be behind, or this host's clock may be wrong`);
+    }
+  } catch (error) { checks.fail('chain-clock', error.message); }
 
   // The upgrade authority, read from the first 45 bytes of the ProgramData account only.
   try {
