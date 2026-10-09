@@ -36,23 +36,32 @@ Binary: 130,272 bytes, sha256 54190a083e67509e25ac2afac3140231a200033ca5076ce3ea
 | 8 buyback | PASS, burned 354,662,015 base units (at or above the floor). Submitted through the public RPC: no private channel was available | signature hi8jHpp9Xg7Q5ZoE5XsLoarBUVaAwyatFZoP3uXN9ur2PEHWmw3ooNGcCFxH1b1qEYX94x3142ABctX9fhezjwq |
 | 9 verify again | VERIFY PASS. Circulating supply 4,516,304.745519 tokens. Vault solvent, zero surplus | verification log |
 | 10 drills 1 and 4 | PASS (see below) | |
-| 11 hand-over and multisig upgrade | NOT RUN. Needs a multisig and about 1 SOL for a buffer | |
-| 12 second program, finalize | NOT RUN. Needs about 1.4 SOL. The finalize path is covered by the local launch rehearsal (47 checks) | |
+| 11 hand-over and upgrade | PASS with a stand-in key, not a multisig. Hand-over signed by the deployer; the new authority wrote a buffer and upgraded the program; verify-market passed with the stand-in named as the authority | hand-over log in the scratch directory; upgrade signature 5LNebfUEegci3DWiP1sHRMS7GmwsfVCFm8i1nsXXC66HfDAxRon8rUmsPVjsCaPX1SZpAQyFTtV3AT34fRTteizW |
+| 12 second program, finalize | PASS. Second program AMUif... was not used; program H2zp4jaciUE2hwrutHUZWqGGEBWnMZsjYy4uNG5xKbG3 was deployed, its market created and verified, and set to final. verify-market --require-final passes, and an authority change is refused with "Account is immutable" | |
+
+## Soak (two hours, 14:35 to 16:36 UTC, through the Alchemy endpoint)
+
+- Server and keeper ran for the full window. Health was green throughout, except for one 503 that was part of drill 1.
+- The keeper settled 265 rounds with no failure streak. Most rounds rolled over with no buyer, which is expected for a test market.
+- 33 test trades were attempted: 31 confirmed and 2 failed. Both failures were "failed to get recent blockhash" RPC errors in one window at 14:56. The next trades succeeded.
+- One keeper log line counted as a failure at 15:06: "Round is still active" at a round boundary, retried and settled at 15:07. A real alert should key off a failure streak, not single refusals at a boundary.
 
 ## Drills
 
 1. **Keeper stopped for about three minutes.** Health went to 503 and named the keeper: "expired and unsettled for 196 seconds (limit 120). Check the keeper." After the keeper restarted, health returned to 200 and the keeper settled. PASS.
 2. Keeper cut off from the RPC: not run here. The exit-code-2 path is covered by tests/keeper.test.mjs.
+   PASS (drill 1) also covers the health path; this drill is still open.
 3. Server moved to a spare RPC: not run.
 4. Buyback signed with a trader key: PASS. It refused: "not the on-chain buyback authority", and sent nothing.
-5. Keeper balance low: not run.
+5. Keeper balance low: PASS. With 0.004995 SOL the keeper logged "keeper balance is 0.004995 SOL, below 0.01 SOL. Fund it before the next round ends." Its balance was then restored, and it settled a round right after.
 
 ## Not done, or not met
 
+- Drill 2 (keeper cut off from the RPC) and drill 3 (server on a spare RPC) are still open.
+
 - **Real wallets.** Every trade was signed by a script that builds the same instructions the page builds. No browser wallet extension was used. Phantom, Solflare, and Backpack remain untested.
-- **Two-hour soak.** The server and keeper ran for about 40 minutes. The runbook requires two hours.
 - **Private buyback submission.** Not available on devnet. The tool warned, as designed.
-- **Steps 11 and 12** (above).
+- **A real multisig.** Step 11 used a stand-in keypair as the new authority. A Squads or other multisig needs its own run.
 
 ## Findings from the run
 
