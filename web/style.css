@@ -59,3 +59,7 @@
 
 /* Phones: stack the clock above the prize, so the countdown and the prize amount each get the full width. */
 @media(max-width:480px){.console-grid{grid-template-columns:minmax(0,1fr)}.prize-cell{margin:0;padding:22px 20px 26px;border-left:0;border-top:1px solid var(--line)}}
+
+/* The winner amount stays on one line and scales with its own cell, so a long amount is never split mid-number. */
+.prize-cell{container-type:inline-size}
+.prize b{font-size:clamp(20px,15cqi,37px);white-space:nowrap;overflow-wrap:normal}
