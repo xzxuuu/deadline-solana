@@ -35,7 +35,7 @@ Conventions in this file:
 | `scripts/launch/verify-market.mjs` | Reads the chain and checks every invariant. One `PASS`, `FAIL`, or `SKIP` line each. | Never |
 | `scripts/launch/set-upgrade-authority.mjs` | Hands the upgrade authority to a multisig, or finalizes the program. | `--execute` |
 | `scripts/launch/rehearsal-trade.mjs` | Buys or sells from the command line, to fill the fee pot in a rehearsal. Refuses mainnet. | `--execute` |
-| `scripts/launch/monitor.mjs` | One read-only pass of the checks an uptime monitor cannot do: upgrade authority, overdue round, vault, balances, health. Run it every minute (OPERATIONS.md). | Never |
+| `scripts/launch/monitor.mjs` | One read-only pass of the checks an uptime monitor cannot do: chain clock, upgrade authority, overdue round, vault, balances, health. Run it every minute (OPERATIONS.md). | Never |
 | `scripts/buyback.mjs` | The operator buyback and burn. | `--execute` |
 | `scripts/keeper.mjs` | Settles expired rounds. Runs under a supervisor. | Always (it is a service) |
 
