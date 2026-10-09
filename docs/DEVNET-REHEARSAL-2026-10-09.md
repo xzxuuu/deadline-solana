@@ -1,0 +1,62 @@
+# Devnet rehearsal record: 9 October 2026
+
+This records the first devnet run of docs/LAUNCH.md section 5. Every address and signature below is public on devnet. No key material is in this file. Devnet SOL has no value.
+
+Network: devnet (genesis EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG), public RPC https://api.devnet.solana.com.
+
+## Addresses
+
+| Role | Address |
+|---|---|
+| Program | AMUifpLSPGdndkMfQGrk13nKPfmyeRN53P315mGTKm7n |
+| Deployer and upgrade authority | AeboTvTMJZbLzVgepG4MDSb1HB8uJ1JCiES3qjHapDXo |
+| Creator | 7dgTeEdwfoDbFc4XJvEhFqH5TfADJaxHZFw8uZtTUudJ |
+| Treasury | 9CchbxwR9gWaLy7tT2qjQ8JvwdYPsP7krBDLYpGthyz3 |
+| Buyback authority | BBnYWAiujWucnnzBzRkAyKQiyKtues4m3eN2z2DMEEzy |
+| Keeper | 2BuN6eHmQCZ3Qdsb9XqM1SMwugWgvtCqMHNoUmc61Fqf |
+| Test trader | CYEXjuGRZWgLFZ3jjLCJeRxVVVzhggEzhpJfLevoEQfj |
+| Test trader 2 | (generated in the scratch directory; funded and used) |
+| Mint | 94btYZZsGGN6mRMtqWTA9J4ApNK8QmBwdfSCynj5x98v |
+| Pool | 8gJy75an4xPSUbgumyEfj1X9v5gXvx2ckS1uFVSTXu53 |
+| Market state | BpdYxAomNX1chmrqpm671ziTvoob4GEwSmgRwyLMADrg |
+
+Binary: 130,272 bytes, sha256 54190a083e67509e25ac2afac3140231a200033ca5076ce3ea14fcff6fd841ae. The on-chain bytes match it.
+
+## Steps
+
+| Step | Result | Evidence |
+|---|---|---|
+| 1 preflight | PASS (devnet genesis matches) | all checks PASS |
+| 2 deploy | PASS | signature 61iww9zKJzqbRHmXf2VB6g52VmqLorp5kn1f7pj8rzRED9QzCaZwxC7JMtzReQb6bdzrL7TjVxGaCZqU4ZCr86Hp |
+| 3 create market | PASS | mint setup 2V2ghCmt7E57HCtTWF7fvuKuacyei9TZoftVqF5FZXVpyPSD2uGp3NrFBG1PHqwDbPMqXfpDVnboHBR66L67tJT5; initialize 1bnbFWhvnYgdWBsmvRuiKiRzignrtSgqY59P69MydKndfekRujH7Z6r9E5xo85o2PxBFvghBX6Fb1yjxPxU7mbk |
+| 4 verify market | VERIFY PASS, every line | full output in the scratch log |
+| 5 server and keeper | health ok; the keeper settled 25 rounds | keeper log |
+| 6 trades | PASS, but signed by test scripts, not a browser wallet | buy 0.05 SOL (2LS4dgyrUR98jdszgNNFJkfynxPTyz27jsQ2pSsQscc2WZCp1cTXiRYtsPDf5JZh1KxwRHbSPy6tvTnYxGa9mS2H); sell (66agD9LvLVEgYAYDL27Vn6syz4kJb77Qn83dAE2eMTUzaupYqQMkaXLpm3SijEqLuvLZurwa28pd5PEQE5icWFKj); qualifying 0.05 buy (439UQPb1icCHs1s8Z5EZ6ytJLKhWgQQtJivtXsxsRtNHD8kWTGHq7Nj81JbvU5pua3otASxzcNcThWXsxpV8JXTL); a 0.01 buy by a second wallet (5uRE6S2vPyv4GTNwtPJ6hsczdqTN3PUoG2oKAoQC22gsLdfL83vgt8vVUbfXUrC7xZvAtYF4sWBJDrTCAdJ2RpLs) that left the leader unchanged |
+| 7 round won and paid | PASS, exact | round 59718480 paid 0.00012 SOL, which is 80% of the 0.00015 SOL fee on the 0.05 SOL buy (keeper signature 52reVwPjFNqvbzAyDqzjxoQgTRbVhiGpPFR8EgZwvbHWoCRrrUuH69uaVyAEtAN8x7iigUX9FCi85dbfZxbTDoPR). Round 59718485 paid 0.000198731 SOL |
+| 8 buyback | PASS, burned 354,662,015 base units (at or above the floor). Submitted through the public RPC: no private channel was available | signature hi8jHpp9Xg7Q5ZoE5XsLoarBUVaAwyatFZoP3uXN9ur2PEHWmw3ooNGcCFxH1b1qEYX94x3142ABctX9fhezjwq |
+| 9 verify again | VERIFY PASS. Circulating supply 4,516,304.745519 tokens. Vault solvent, zero surplus | verification log |
+| 10 drills 1 and 4 | PASS (see below) | |
+| 11 hand-over and multisig upgrade | NOT RUN. Needs a multisig and about 1 SOL for a buffer | |
+| 12 second program, finalize | NOT RUN. Needs about 1.4 SOL. The finalize path is covered by the local launch rehearsal (47 checks) | |
+
+## Drills
+
+1. **Keeper stopped for about three minutes.** Health went to 503 and named the keeper: "expired and unsettled for 196 seconds (limit 120). Check the keeper." After the keeper restarted, health returned to 200 and the keeper settled. PASS.
+2. Keeper cut off from the RPC: not run here. The exit-code-2 path is covered by tests/keeper.test.mjs.
+3. Server moved to a spare RPC: not run.
+4. Buyback signed with a trader key: PASS. It refused: "not the on-chain buyback authority", and sent nothing.
+5. Keeper balance low: not run.
+
+## Not done, or not met
+
+- **Real wallets.** Every trade was signed by a script that builds the same instructions the page builds. No browser wallet extension was used. Phantom, Solflare, and Backpack remain untested.
+- **Two-hour soak.** The server and keeper ran for about 40 minutes. The runbook requires two hours.
+- **Private buyback submission.** Not available on devnet. The tool warned, as designed.
+- **Steps 11 and 12** (above).
+
+## Findings from the run
+
+- **The public devnet RPC rate-limited everything.** Market creation, the buyback, and the verifier each hit HTTP 429. Each script stopped with a clear error. The mint-setup transaction and the initialize transaction had already landed. The retries resumed correctly and nothing was sent twice. A paid provider is required for a real launch. The runbook already says so.
+- **`create-market` resume leaves two signatures null in `market.json`** (`setupSignature`, `initializeSignature`). They were recovered from the logs for this record. The tool should record each signature as it lands. Fix planned.
+- **The public server and keeper ran without problems** once the RPC limits were cleared. The health check named the keeper correctly.
+- **The keeper's first run settled 25 rounds**, most of them rolled over, with no winner. The keeper's own fee cost is about 0.00005 SOL per settlement.
