@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import crypto from 'node:crypto';
 import path from 'node:path';
 import {
   Connection, Keypair, PublicKey, SystemProgram, Transaction, SendTransactionError, TransactionInstruction,
@@ -63,13 +64,25 @@ function keypairFrom(file) {
   return Keypair.fromSecretKey(Uint8Array.from(JSON.parse(fs.readFileSync(file, 'utf8'))));
 }
 // Lab keys live under the local directory and are created on first use. Public mode never calls this.
-function labKeypair(localDir, filename) {
+export function labKeypair(localDir, filename) {
   const location = path.join(localDir, 'keys', `${filename}.json`);
   fs.mkdirSync(path.dirname(location), { recursive: true });
   if (fs.existsSync(location)) return keypairFrom(location);
-  const key = Keypair.generate();
-  fs.writeFileSync(location, JSON.stringify([...key.secretKey]), { mode:0o600 });
-  return key;
+  // Publish the key whole. It is written under a temporary name and hard-linked into place, and the link fails if another
+  // process published first. So no process reads a half-written key, and a process that loses the race uses the key that won.
+  const temporary = `${location}.${process.pid}.${crypto.randomBytes(6).toString('hex')}.tmp`;
+  fs.writeFileSync(temporary, JSON.stringify([...Keypair.generate().secretKey]), { mode:0o600 });
+  try {
+    try { fs.linkSync(temporary, location); }
+    catch (error) {
+      if (error.code === 'EEXIST') return keypairFrom(location);
+      // Some file systems cannot hard-link. A rename publishes the whole file too; the last writer then wins, and the keys
+      // are still never half-written.
+      if (error.code === 'EPERM' || error.code === 'ENOTSUP' || error.code === 'EXDEV') fs.renameSync(temporary, location);
+      else throw error;
+    }
+  } finally { fs.rmSync(temporary, { force: true }); }
+  return keypairFrom(location);
 }
 // The keeper holds no program keypair either. It takes the program address from DEADLINE_PROGRAM_ID or the saved market.
 function keeperProgramId(env, localDir) {

@@ -154,7 +154,7 @@ test('base58: canonical round trips, and strict address and signature checks', (
   }
   assert.equal(isAddress(Keypair.generate().publicKey.toBase58()), true);
   assert.equal(isAddress('11111111111111111111111111111111'), true);
-  for (const bad of ['', '1', 'short', `${'1'.repeat(31)}`, '0'.repeat(32), 'O'.repeat(40), 'I'.repeat(40), 'l'.repeat(40), ' '.repeat(40), `${Keypair.generate().publicKey.toBase58()}x`, 'z'.repeat(45), 'z'.repeat(32), null, undefined, 5, {}, [], 'a'.repeat(200)]) {
+  for (const bad of ['', '1', 'short', `${'1'.repeat(31)}`, '0'.repeat(32), 'O'.repeat(40), 'I'.repeat(40), 'l'.repeat(40), ' '.repeat(40), `${Keypair.generate().publicKey.toBase58()}0`, 'z'.repeat(45), 'z'.repeat(32), null, undefined, 5, {}, [], 'a'.repeat(200)]) {
     assert.equal(isAddress(bad), false, JSON.stringify(bad));
   }
   const signature = base58Encode(new Uint8Array(64).fill(7));

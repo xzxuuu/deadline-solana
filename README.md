@@ -99,6 +99,7 @@ npm run test:boundary          # buy, sell, and buyback across real round edges
 npm run test:review            # adversarial instruction simulations, nothing broadcast
 npm run test:boundary-review   # simulations on an expired round with a leader
 npm run test:http              # the running lab app: rejected input, requestId, minimum-received floor
+CHROME_PATH="/path/to/a/chromium/browser" npm run test:browser   # wallet-signed buy, declined signature, retry, and 50% sell in a real browser against the public server on 4417 (localhost only)
 ```
 
 These run on their own validator and scratch directory, and are safe to run beside the lab:

@@ -371,6 +371,21 @@ function healthResponse() {
 }
 // The chain read routes. Each validates its parameters strictly, shares a rate limit, and caches briefly. A route
 // validates first and returns what to load, so a refused or rate-limited request never reaches the RPC.
+// A page that has just confirmed its own trade asks for one balance read that skips the two-second chain cache, so the
+// percentage presets use the new amount. Any other value is refused.
+function freshFlag(value) {
+  if (value === undefined) return false;
+  if (value !== '1') throw httpError(400, 'fresh must be 1 when it is sent.');
+  return true;
+}
+// strictQuery requires every name it is given, so the optional flag is taken out first. Unknown names still fail there.
+function withoutFresh(searchParams) {
+  const rest = new URLSearchParams(searchParams);
+  const values = rest.getAll('fresh');
+  rest.delete('fresh');
+  if (values.length > 1) throw httpError(400, 'Send fresh once.');
+  return { rest, fresh: freshFlag(values[0]) };
+}
 function chainPlan(url) {
   const name = url.pathname.slice('/api/chain/'.length);
   switch (name) {
@@ -378,14 +393,16 @@ function chainPlan(url) {
       strictQuery(url.searchParams, []);
       return { key: 'blockhash', ttl: 1500, load: () => blockhashPayload(chain.connection) };
     case 'balance': {
-      const { address } = strictQuery(url.searchParams, ['address']);
+      const { rest, fresh } = withoutFresh(url.searchParams);
+      const { address } = strictQuery(rest, ['address']);
       const key = addressParam(address, 'address');
-      return { key: `balance:${address}`, load: () => balancePayload(chain.connection, key) };
+      return { key: `balance:${address}`, fresh, load: () => balancePayload(chain.connection, key) };
     }
     case 'token-balance': {
-      const { owner } = strictQuery(url.searchParams, ['owner']);
+      const { rest, fresh } = withoutFresh(url.searchParams);
+      const { owner } = strictQuery(rest, ['owner']);
       const key = addressParam(owner, 'owner');
-      return { key: `token:${owner}`, load: () => tokenBalancePayload(chain.connection, key, current.mint) };
+      return { key: `token:${owner}`, fresh, load: () => tokenBalancePayload(chain.connection, key, current.mint) };
     }
     case 'signature': {
       const { signature } = strictQuery(url.searchParams, ['signature']);
@@ -400,7 +417,7 @@ async function chainRoute(url, res, client) {
   if (!plan) return json(res, 404, { error: 'Endpoint not found.' });
   if (limited(res, chainLimiter, client, 'Too many chain reads. Wait a minute and try again.')) return;
   if (limited(res, rpcBudget, 'global', 'The chain is busy. Wait a minute and try again.')) return;
-  try { json(res, 200, await chainCache.get(plan.key, plan.load, plan.ttl)); }
+  try { json(res, 200, plan.fresh ? await plan.load() : await chainCache.get(plan.key, plan.load, plan.ttl)); }
   catch (error) {
     console.error('Chain read failed:', scrub(error.message));
     json(res, 502, { error: 'The Solana RPC could not answer this read. Try again shortly.' });

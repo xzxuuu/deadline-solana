@@ -1,32 +1,32 @@
 {
   "passed": true,
-  "checkedAt": "2026-10-09T21:04:05.311Z",
+  "checkedAt": "2026-10-09T22:03:09.531Z",
   "programId": "21o5fdkHwzaneRWcXKVsLretZCEFvwL4veGqWmvFNDS2",
   "results": [
     {
       "label": "Prepare prior buyer for automatic buy settlement",
-      "signature": "3Wvtbfbo39TMPRq6CpLwHhJ23fujZkGzGa1zmo5SSUzXfpur6WGM1Xr5ULX6XLm1PnPoGRwU72AQ5UFVGEfkTDK6",
-      "tx": "3Wvtbfbo39TMPRq6CpLwHhJ23fujZkGzGa1zmo5SSUzXfpur6WGM1Xr5ULX6XLm1PnPoGRwU72AQ5UFVGEfkTDK6",
+      "signature": "BDaoMnAvQmmrDrUTdiHTVB5vev1abJmB6TpqdK4UQErBEEtqyjzbf3Lyezma39FDAHoDSJ3S3SQZp1QFxA1Am1A",
+      "tx": "BDaoMnAvQmmrDrUTdiHTVB5vev1abJmB6TpqdK4UQErBEEtqyjzbf3Lyezma39FDAHoDSJ3S3SQZp1QFxA1Am1A",
       "side": "buy",
       "user": "LCJ3iS916LPNUW35yXdJLp8unSJztsSa82Dpzq9wvvC",
       "address": "LCJ3iS916LPNUW35yXdJLp8unSJztsSa82Dpzq9wvvC",
       "wallet": 0,
       "name": "Trader A",
       "sol": 0.05,
-      "tokens": 1726869.934632,
+      "tokens": 1573323.499783,
       "amount": 0.05,
       "fee": 0.00015,
       "qualifies": true,
-      "timestamp": 1791579772000,
-      "round": 59719325,
+      "timestamp": 1791583057000,
+      "round": 59719435,
       "settlement": null,
-      "minOut": "1709601.235285",
+      "minOut": "1557590.264785",
       "stateStale": false,
       "warning": null,
       "receipt": {
-        "signature": "3Wvtbfbo39TMPRq6CpLwHhJ23fujZkGzGa1zmo5SSUzXfpur6WGM1Xr5ULX6XLm1PnPoGRwU72AQ5UFVGEfkTDK6",
-        "slot": 1029,
-        "blockTime": 1791579772,
+        "signature": "BDaoMnAvQmmrDrUTdiHTVB5vev1abJmB6TpqdK4UQErBEEtqyjzbf3Lyezma39FDAHoDSJ3S3SQZp1QFxA1Am1A",
+        "slot": 3837,
+        "blockTime": 1791583057,
         "confirmed": true,
         "error": null,
         "fee": 0.000005,
@@ -41,10 +41,10 @@
           "Program 11111111111111111111111111111111 success",
           "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
           "Program log: Instruction: Transfer",
-          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 4645 of 386911 compute units",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 4645 of 386910 compute units",
           "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
-          "Program log: buy; lamports 50000000; tokens 1726869934632; fee 150000",
-          "Program 21o5fdkHwzaneRWcXKVsLretZCEFvwL4veGqWmvFNDS2 consumed 15662 of 395662 compute units",
+          "Program log: buy; lamports 50000000; tokens 1573323499783; fee 150000",
+          "Program 21o5fdkHwzaneRWcXKVsLretZCEFvwL4veGqWmvFNDS2 consumed 15663 of 395662 compute units",
           "Program 21o5fdkHwzaneRWcXKVsLretZCEFvwL4veGqWmvFNDS2 success"
         ],
         "instructions": [
@@ -75,7 +75,7 @@
               "11111111111111111111111111111111",
               "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
             ],
-            "data": "pXz2nadXtyehJjZgHWVb2F",
+            "data": "pXz2nadXtyf3zSvehmNrdm",
             "programId": "21o5fdkHwzaneRWcXKVsLretZCEFvwL4veGqWmvFNDS2",
             "stackHeight": null
           }
@@ -83,14 +83,14 @@
         "balances": [
           {
             "address": "LCJ3iS916LPNUW35yXdJLp8unSJztsSa82Dpzq9wvvC",
-            "before": 99.86786572,
-            "after": 99.81786072,
+            "before": 99.697894642,
+            "after": 99.647889642,
             "change": -0.050005
           },
           {
             "address": "2TMmtncFvHZL31kerYieZkkhzxhrEWTqfh841AdN66kK",
-            "before": 0.461815504,
-            "after": 0.511815504,
+            "before": 1.914685501,
+            "after": 1.964685501,
             "change": 0.05
           }
         ],
@@ -101,10 +101,10 @@
             "owner": "2TMmtncFvHZL31kerYieZkkhzxhrEWTqfh841AdN66kK",
             "programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
             "uiTokenAmount": {
-              "amount": "983848719906382",
+              "amount": "935732170596473",
               "decimals": 6,
-              "uiAmount": 983848719.906382,
-              "uiAmountString": "983848719.906382"
+              "uiAmount": 935732170.596473,
+              "uiAmountString": "935732170.596473"
             }
           },
           {
@@ -113,10 +113,10 @@
             "owner": "LCJ3iS916LPNUW35yXdJLp8unSJztsSa82Dpzq9wvvC",
             "programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
             "uiTokenAmount": {
-              "amount": "4582243846447",
+              "amount": "10247068970844",
               "decimals": 6,
-              "uiAmount": 4582243.846447,
-              "uiAmountString": "4582243.846447"
+              "uiAmount": 10247068.970844,
+              "uiAmountString": "10247068.970844"
             }
           }
         ],
@@ -127,10 +127,10 @@
             "owner": "2TMmtncFvHZL31kerYieZkkhzxhrEWTqfh841AdN66kK",
             "programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
             "uiTokenAmount": {
-              "amount": "982121849971750",
+              "amount": "934158847096690",
               "decimals": 6,
-              "uiAmount": 982121849.97175,
-              "uiAmountString": "982121849.97175"
+              "uiAmount": 934158847.09669,
+              "uiAmountString": "934158847.09669"
             }
           },
           {
@@ -139,10 +139,10 @@
             "owner": "LCJ3iS916LPNUW35yXdJLp8unSJztsSa82Dpzq9wvvC",
             "programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
             "uiTokenAmount": {
-              "amount": "6309113781079",
+              "amount": "11820392470627",
               "decimals": 6,
-              "uiAmount": 6309113.781079,
-              "uiAmountString": "6309113.781079"
+              "uiAmount": 11820392.470627,
+              "uiAmountString": "11820392.470627"
             }
           }
         ],
@@ -152,36 +152,36 @@
     },
     {
       "label": "Expired buy pays a different prior winner and transfers SPL tokens",
-      "signature": "aQ8Xe1E2ZPHSaCZKCAhi8wZpMoas3AJrXPAoEt3444eYsuQiaQyWCJZFKY6iATL8CrK8hifLkouLPqKYHruLBQE",
-      "tx": "aQ8Xe1E2ZPHSaCZKCAhi8wZpMoas3AJrXPAoEt3444eYsuQiaQyWCJZFKY6iATL8CrK8hifLkouLPqKYHruLBQE",
+      "signature": "4BqMCCJis2VCJLAQZkdYe9DSzgWFNhH5UYYTtdxrZiQxmSC1ggP9YtK3nxniQ23cmPkmnj6Yhx9ceeLnzinkcsuq",
+      "tx": "4BqMCCJis2VCJLAQZkdYe9DSzgWFNhH5UYYTtdxrZiQxmSC1ggP9YtK3nxniQ23cmPkmnj6Yhx9ceeLnzinkcsuq",
       "side": "buy",
       "user": "CPFNVzktNqe4cMVYyNxrLDWLdjnKe3RkZzv9xo2A9hxy",
       "address": "CPFNVzktNqe4cMVYyNxrLDWLdjnKe3RkZzv9xo2A9hxy",
       "wallet": 1,
       "name": "Trader B",
       "sol": 0.05,
-      "tokens": 1721235.797968,
+      "tokens": 1568423.305041,
       "amount": 0.05,
       "fee": 0.00015,
       "qualifies": true,
-      "timestamp": 1791579783000,
-      "round": 59719326,
+      "timestamp": 1791583084000,
+      "round": 59719436,
       "settlement": {
-        "signature": "aQ8Xe1E2ZPHSaCZKCAhi8wZpMoas3AJrXPAoEt3444eYsuQiaQyWCJZFKY6iATL8CrK8hifLkouLPqKYHruLBQE",
-        "round": 59719325,
+        "signature": "4BqMCCJis2VCJLAQZkdYe9DSzgWFNhH5UYYTtdxrZiQxmSC1ggP9YtK3nxniQ23cmPkmnj6Yhx9ceeLnzinkcsuq",
+        "round": 59719435,
         "winner": "LCJ3iS916LPNUW35yXdJLp8unSJztsSa82Dpzq9wvvC",
         "address": "LCJ3iS916LPNUW35yXdJLp8unSJztsSa82Dpzq9wvvC",
         "reward": 0.00012,
-        "timestamp": 1791579780000,
+        "timestamp": 1791583080000,
         "rolledOver": false
       },
-      "minOut": "1704023.439988",
+      "minOut": "1552739.071990",
       "stateStale": false,
       "warning": null,
       "receipt": {
-        "signature": "aQ8Xe1E2ZPHSaCZKCAhi8wZpMoas3AJrXPAoEt3444eYsuQiaQyWCJZFKY6iATL8CrK8hifLkouLPqKYHruLBQE",
-        "slot": 1051,
-        "blockTime": 1791579783,
+        "signature": "4BqMCCJis2VCJLAQZkdYe9DSzgWFNhH5UYYTtdxrZiQxmSC1ggP9YtK3nxniQ23cmPkmnj6Yhx9ceeLnzinkcsuq",
+        "slot": 3864,
+        "blockTime": 1791583084,
         "confirmed": true,
         "error": null,
         "fee": 0.000005,
@@ -192,15 +192,15 @@
           "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL consumed 4338 of 400000 compute units",
           "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL success",
           "Program 21o5fdkHwzaneRWcXKVsLretZCEFvwL4veGqWmvFNDS2 invoke [1]",
-          "Program log: round settled; reward 120000; next 59719326",
+          "Program log: round settled; reward 120000; next 59719436",
           "Program 11111111111111111111111111111111 invoke [2]",
           "Program 11111111111111111111111111111111 success",
           "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
           "Program log: Instruction: Transfer",
-          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 4645 of 385743 compute units",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 4645 of 385744 compute units",
           "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
-          "Program log: buy; lamports 50000000; tokens 1721235797968; fee 150000",
-          "Program 21o5fdkHwzaneRWcXKVsLretZCEFvwL4veGqWmvFNDS2 consumed 17355 of 395662 compute units",
+          "Program log: buy; lamports 50000000; tokens 1568423305041; fee 150000",
+          "Program 21o5fdkHwzaneRWcXKVsLretZCEFvwL4veGqWmvFNDS2 consumed 17354 of 395662 compute units",
           "Program 21o5fdkHwzaneRWcXKVsLretZCEFvwL4veGqWmvFNDS2 success"
         ],
         "instructions": [
@@ -231,7 +231,7 @@
               "11111111111111111111111111111111",
               "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
             ],
-            "data": "pXz2nadXtyenRbDgciZXMH",
+            "data": "pXz2nadXtyfAHuWqFfbvoq",
             "programId": "21o5fdkHwzaneRWcXKVsLretZCEFvwL4veGqWmvFNDS2",
             "stackHeight": null
           }
@@ -239,20 +239,20 @@
         "balances": [
           {
             "address": "CPFNVzktNqe4cMVYyNxrLDWLdjnKe3RkZzv9xo2A9hxy",
-            "before": 99.939322016,
-            "after": 99.889317016,
+            "before": 99.830781246,
+            "after": 99.780776246,
             "change": -0.050005
           },
           {
             "address": "2TMmtncFvHZL31kerYieZkkhzxhrEWTqfh841AdN66kK",
-            "before": 0.511815504,
-            "after": 0.561695504,
+            "before": 1.964685501,
+            "after": 2.014565501,
             "change": 0.04988
           },
           {
             "address": "LCJ3iS916LPNUW35yXdJLp8unSJztsSa82Dpzq9wvvC",
-            "before": 99.81786072,
-            "after": 99.81798072,
+            "before": 99.647889642,
+            "after": 99.648009642,
             "change": 0.00012
           }
         ],
@@ -263,10 +263,10 @@
             "owner": "2TMmtncFvHZL31kerYieZkkhzxhrEWTqfh841AdN66kK",
             "programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
             "uiTokenAmount": {
-              "amount": "982121849971750",
+              "amount": "934158847096690",
               "decimals": 6,
-              "uiAmount": 982121849.97175,
-              "uiAmountString": "982121849.97175"
+              "uiAmount": 934158847.09669,
+              "uiAmountString": "934158847.09669"
             }
           },
           {
@@ -275,10 +275,10 @@
             "owner": "CPFNVzktNqe4cMVYyNxrLDWLdjnKe3RkZzv9xo2A9hxy",
             "programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
             "uiTokenAmount": {
-              "amount": "2104535521516",
+              "amount": "5787732399115",
               "decimals": 6,
-              "uiAmount": 2104535.521516,
-              "uiAmountString": "2104535.521516"
+              "uiAmount": 5787732.399115,
+              "uiAmountString": "5787732.399115"
             }
           }
         ],
@@ -289,10 +289,10 @@
             "owner": "2TMmtncFvHZL31kerYieZkkhzxhrEWTqfh841AdN66kK",
             "programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
             "uiTokenAmount": {
-              "amount": "980400614173782",
+              "amount": "932590423791649",
               "decimals": 6,
-              "uiAmount": 980400614.173782,
-              "uiAmountString": "980400614.173782"
+              "uiAmount": 932590423.791649,
+              "uiAmountString": "932590423.791649"
             }
           },
           {
@@ -301,10 +301,10 @@
             "owner": "CPFNVzktNqe4cMVYyNxrLDWLdjnKe3RkZzv9xo2A9hxy",
             "programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
             "uiTokenAmount": {
-              "amount": "3825771319484",
+              "amount": "7356155704156",
               "decimals": 6,
-              "uiAmount": 3825771.319484,
-              "uiAmountString": "3825771.319484"
+              "uiAmount": 7356155.704156,
+              "uiAmountString": "7356155.704156"
             }
           }
         ],
@@ -314,36 +314,36 @@
     },
     {
       "label": "Expired sell pays the old winner and transfers seller SPL/SOL",
-      "signature": "5wTRsAx8w6vKVQMAhQsPDWF1Cs8skbPHmGLF3CJEFpQEghHNrpQh2nQZTPVhAq1fHMGBNrcobV2qZZUTJ1BV2bjL",
-      "tx": "5wTRsAx8w6vKVQMAhQsPDWF1Cs8skbPHmGLF3CJEFpQEghHNrpQh2nQZTPVhAq1fHMGBNrcobV2qZZUTJ1BV2bjL",
+      "signature": "5UeEzXng7s3P2bbakvisdu8xDZkvQLyfW5ZhciihnSWMdrJ9MF2xZbPm7bFpfuJJ1GJSDX1nvSMYBgveysYkzLDo",
+      "tx": "5UeEzXng7s3P2bbakvisdu8xDZkvQLyfW5ZhciihnSWMdrJ9MF2xZbPm7bFpfuJJ1GJSDX1nvSMYBgveysYkzLDo",
       "side": "sell",
       "user": "LCJ3iS916LPNUW35yXdJLp8unSJztsSa82Dpzq9wvvC",
       "address": "LCJ3iS916LPNUW35yXdJLp8unSJztsSa82Dpzq9wvvC",
       "wallet": 0,
       "name": "Trader A",
-      "sol": 0.000028922,
+      "sol": 0.000031738,
       "tokens": 1000,
       "amount": 1000,
-      "fee": 8.7e-8,
+      "fee": 9.5e-8,
       "qualifies": false,
-      "timestamp": 1791579813000,
-      "round": 59719327,
+      "timestamp": 1791583114000,
+      "round": 59719437,
       "settlement": {
-        "signature": "5wTRsAx8w6vKVQMAhQsPDWF1Cs8skbPHmGLF3CJEFpQEghHNrpQh2nQZTPVhAq1fHMGBNrcobV2qZZUTJ1BV2bjL",
-        "round": 59719326,
+        "signature": "5UeEzXng7s3P2bbakvisdu8xDZkvQLyfW5ZhciihnSWMdrJ9MF2xZbPm7bFpfuJJ1GJSDX1nvSMYBgveysYkzLDo",
+        "round": 59719436,
         "winner": "CPFNVzktNqe4cMVYyNxrLDWLdjnKe3RkZzv9xo2A9hxy",
         "address": "CPFNVzktNqe4cMVYyNxrLDWLdjnKe3RkZzv9xo2A9hxy",
         "reward": 0.00012,
-        "timestamp": 1791579810000,
+        "timestamp": 1791583110000,
         "rolledOver": false
       },
-      "minOut": "0.000028632",
+      "minOut": "0.000031420",
       "stateStale": false,
       "warning": null,
       "receipt": {
-        "signature": "5wTRsAx8w6vKVQMAhQsPDWF1Cs8skbPHmGLF3CJEFpQEghHNrpQh2nQZTPVhAq1fHMGBNrcobV2qZZUTJ1BV2bjL",
-        "slot": 1108,
-        "blockTime": 1791579813,
+        "signature": "5UeEzXng7s3P2bbakvisdu8xDZkvQLyfW5ZhciihnSWMdrJ9MF2xZbPm7bFpfuJJ1GJSDX1nvSMYBgveysYkzLDo",
+        "slot": 3894,
+        "blockTime": 1791583114,
         "confirmed": true,
         "error": null,
         "fee": 0.000005,
@@ -354,12 +354,12 @@
           "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL consumed 4338 of 400000 compute units",
           "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL success",
           "Program 21o5fdkHwzaneRWcXKVsLretZCEFvwL4veGqWmvFNDS2 invoke [1]",
-          "Program log: round settled; reward 120000; next 59719327",
+          "Program log: round settled; reward 120000; next 59719437",
           "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
           "Program log: Instruction: Transfer",
           "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 4645 of 387711 compute units",
           "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
-          "Program log: sell; tokens 1000000000; lamports 28922; fee 87",
+          "Program log: sell; tokens 1000000000; lamports 31738; fee 95",
           "Program 21o5fdkHwzaneRWcXKVsLretZCEFvwL4veGqWmvFNDS2 consumed 15830 of 395662 compute units",
           "Program 21o5fdkHwzaneRWcXKVsLretZCEFvwL4veGqWmvFNDS2 success"
         ],
@@ -391,7 +391,7 @@
               "11111111111111111111111111111111",
               "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
             ],
-            "data": "26Kf6iHvXnZeDnpdHf4vRVH",
+            "data": "26Kf6iHvXnZe97byBdRCUgf",
             "programId": "21o5fdkHwzaneRWcXKVsLretZCEFvwL4veGqWmvFNDS2",
             "stackHeight": null
           }
@@ -399,20 +399,20 @@
         "balances": [
           {
             "address": "LCJ3iS916LPNUW35yXdJLp8unSJztsSa82Dpzq9wvvC",
-            "before": 99.81798072,
-            "after": 99.818004642,
-            "change": 0.000023922
+            "before": 99.648009642,
+            "after": 99.64803638,
+            "change": 0.000026738
           },
           {
             "address": "2TMmtncFvHZL31kerYieZkkhzxhrEWTqfh841AdN66kK",
-            "before": 0.561695504,
-            "after": 0.561546582,
-            "change": -0.000148922
+            "before": 2.014565501,
+            "after": 2.014413763,
+            "change": -0.000151738
           },
           {
             "address": "CPFNVzktNqe4cMVYyNxrLDWLdjnKe3RkZzv9xo2A9hxy",
-            "before": 99.889317016,
-            "after": 99.889437016,
+            "before": 99.780776246,
+            "after": 99.780896246,
             "change": 0.00012
           }
         ],
@@ -423,10 +423,10 @@
             "owner": "2TMmtncFvHZL31kerYieZkkhzxhrEWTqfh841AdN66kK",
             "programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
             "uiTokenAmount": {
-              "amount": "980400614173782",
+              "amount": "932590423791649",
               "decimals": 6,
-              "uiAmount": 980400614.173782,
-              "uiAmountString": "980400614.173782"
+              "uiAmount": 932590423.791649,
+              "uiAmountString": "932590423.791649"
             }
           },
           {
@@ -435,10 +435,10 @@
             "owner": "LCJ3iS916LPNUW35yXdJLp8unSJztsSa82Dpzq9wvvC",
             "programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
             "uiTokenAmount": {
-              "amount": "6309113781079",
+              "amount": "11820392470627",
               "decimals": 6,
-              "uiAmount": 6309113.781079,
-              "uiAmountString": "6309113.781079"
+              "uiAmount": 11820392.470627,
+              "uiAmountString": "11820392.470627"
             }
           }
         ],
@@ -449,10 +449,10 @@
             "owner": "2TMmtncFvHZL31kerYieZkkhzxhrEWTqfh841AdN66kK",
             "programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
             "uiTokenAmount": {
-              "amount": "980401614173782",
+              "amount": "932591423791649",
               "decimals": 6,
-              "uiAmount": 980401614.173782,
-              "uiAmountString": "980401614.173782"
+              "uiAmount": 932591423.791649,
+              "uiAmountString": "932591423.791649"
             }
           },
           {
@@ -461,10 +461,10 @@
             "owner": "LCJ3iS916LPNUW35yXdJLp8unSJztsSa82Dpzq9wvvC",
             "programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
             "uiTokenAmount": {
-              "amount": "6308113781079",
+              "amount": "11819392470627",
               "decimals": 6,
-              "uiAmount": 6308113.781079,
-              "uiAmountString": "6308113.781079"
+              "uiAmount": 11819392.470627,
+              "uiAmountString": "11819392.470627"
             }
           }
         ],
@@ -474,28 +474,28 @@
     },
     {
       "label": "Prepare prior buyer for automatic buyback settlement",
-      "signature": "46G6z8eNAGeGnffQABhFjHKiZ19TgEK7V98ChUwbw4YPj5snN4tm946ThgHi3Mb4e6HA6BNPU3uSRof9izdppuF3",
-      "tx": "46G6z8eNAGeGnffQABhFjHKiZ19TgEK7V98ChUwbw4YPj5snN4tm946ThgHi3Mb4e6HA6BNPU3uSRof9izdppuF3",
+      "signature": "4mg1zB4WbJCjY7Uev1XYQbPQBMsnMqdRUK6J8aqkwHd7DBbDT5mqpZyswWhghaK8CdhRSGNa37DBT9A4nfLWAUAT",
+      "tx": "4mg1zB4WbJCjY7Uev1XYQbPQBMsnMqdRUK6J8aqkwHd7DBbDT5mqpZyswWhghaK8CdhRSGNa37DBT9A4nfLWAUAT",
       "side": "buy",
       "user": "AfZVRXAetWfM1wkDJvmJX7DFc9ohXZSFMEX55jd3EUGB",
       "address": "AfZVRXAetWfM1wkDJvmJX7DFc9ohXZSFMEX55jd3EUGB",
       "wallet": 2,
       "name": "Trader C",
       "sol": 0.05,
-      "tokens": 1715632.444209,
+      "tokens": 1563549.074845,
       "amount": 0.05,
       "fee": 0.00015,
       "qualifies": true,
-      "timestamp": 1791579814000,
-      "round": 59719327,
+      "timestamp": 1791583116000,
+      "round": 59719437,
       "settlement": null,
-      "minOut": "1698476.119766",
+      "minOut": "1547913.584096",
       "stateStale": false,
       "warning": null,
       "receipt": {
-        "signature": "46G6z8eNAGeGnffQABhFjHKiZ19TgEK7V98ChUwbw4YPj5snN4tm946ThgHi3Mb4e6HA6BNPU3uSRof9izdppuF3",
-        "slot": 1110,
-        "blockTime": 1791579814,
+        "signature": "4mg1zB4WbJCjY7Uev1XYQbPQBMsnMqdRUK6J8aqkwHd7DBbDT5mqpZyswWhghaK8CdhRSGNa37DBT9A4nfLWAUAT",
+        "slot": 3896,
+        "blockTime": 1791583116,
         "confirmed": true,
         "error": null,
         "fee": 0.000005,
@@ -510,10 +510,10 @@
           "Program 11111111111111111111111111111111 success",
           "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
           "Program log: Instruction: Transfer",
-          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 4645 of 385410 compute units",
+          "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 4645 of 385411 compute units",
           "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
-          "Program log: buy; lamports 50000000; tokens 1715632444209; fee 150000",
-          "Program 21o5fdkHwzaneRWcXKVsLretZCEFvwL4veGqWmvFNDS2 consumed 15663 of 394162 compute units",
+          "Program log: buy; lamports 50000000; tokens 1563549074845; fee 150000",
+          "Program 21o5fdkHwzaneRWcXKVsLretZCEFvwL4veGqWmvFNDS2 consumed 15662 of 394162 compute units",
           "Program 21o5fdkHwzaneRWcXKVsLretZCEFvwL4veGqWmvFNDS2 success"
         ],
         "instructions": [
@@ -544,7 +544,7 @@
               "11111111111111111111111111111111",
               "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
             ],
-            "data": "pXz2nadXtyf4vCbCgi7223",
+            "data": "pXz2nadXtyf6bWQGqcHtJB",
             "programId": "21o5fdkHwzaneRWcXKVsLretZCEFvwL4veGqWmvFNDS2",
             "stackHeight": null
           }
@@ -552,14 +552,14 @@
         "balances": [
           {
             "address": "AfZVRXAetWfM1wkDJvmJX7DFc9ohXZSFMEX55jd3EUGB",
-            "before": 99.97795072,
-            "after": 99.92794572,
+            "before": 99.68587833,
+            "after": 99.63587333,
             "change": -0.050005
           },
           {
             "address": "2TMmtncFvHZL31kerYieZkkhzxhrEWTqfh841AdN66kK",
-            "before": 0.561546582,
-            "after": 0.611546582,
+            "before": 2.014413763,
+            "after": 2.064413763,
             "change": 0.05
           }
         ],
@@ -570,10 +570,10 @@
             "owner": "AfZVRXAetWfM1wkDJvmJX7DFc9ohXZSFMEX55jd3EUGB",
             "programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
             "uiTokenAmount": {
-              "amount": "695309576310",
+              "amount": "10427291501433",
               "decimals": 6,
-              "uiAmount": 695309.57631,
-              "uiAmountString": "695309.57631"
+              "uiAmount": 10427291.501433,
+              "uiAmountString": "10427291.501433"
             }
           },
           {
@@ -582,10 +582,10 @@
             "owner": "2TMmtncFvHZL31kerYieZkkhzxhrEWTqfh841AdN66kK",
             "programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
             "uiTokenAmount": {
-              "amount": "980401614173782",
+              "amount": "932591423791649",
               "decimals": 6,
-              "uiAmount": 980401614.173782,
-              "uiAmountString": "980401614.173782"
+              "uiAmount": 932591423.791649,
+              "uiAmountString": "932591423.791649"
             }
           }
         ],
@@ -596,10 +596,10 @@
             "owner": "AfZVRXAetWfM1wkDJvmJX7DFc9ohXZSFMEX55jd3EUGB",
             "programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
             "uiTokenAmount": {
-              "amount": "2410942020519",
+              "amount": "11990840576278",
               "decimals": 6,
-              "uiAmount": 2410942.020519,
-              "uiAmountString": "2410942.020519"
+              "uiAmount": 11990840.576278,
+              "uiAmountString": "11990840.576278"
             }
           },
           {
@@ -608,10 +608,10 @@
             "owner": "2TMmtncFvHZL31kerYieZkkhzxhrEWTqfh841AdN66kK",
             "programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
             "uiTokenAmount": {
-              "amount": "978685981729573",
+              "amount": "931027874716804",
               "decimals": 6,
-              "uiAmount": 978685981.729573,
-              "uiAmountString": "978685981.729573"
+              "uiAmount": 931027874.716804,
+              "uiAmountString": "931027874.716804"
             }
           }
         ],
@@ -621,39 +621,39 @@
     },
     {
       "label": "Expired buyback burns SPL supply and pays the old winner",
-      "signature": "4EXYeTiNPwTFttNTPEj5LsY2W1HeD7rjqCZYpqZRXmiB4M3ZNGs1FxEU9gnJbJPPhSuggKMdkfSUdYgcnG62YwEu",
-      "tx": "4EXYeTiNPwTFttNTPEj5LsY2W1HeD7rjqCZYpqZRXmiB4M3ZNGs1FxEU9gnJbJPPhSuggKMdkfSUdYgcnG62YwEu",
+      "signature": "5GM5NH9e2fNyJgQYTq5w5EUXkZuZ4HrdvVkRcTMaJys5cdVZUM4gBz3qiS368J6gN8XdVyK5YKk4AF7R97Xd5Fc5",
+      "tx": "5GM5NH9e2fNyJgQYTq5w5EUXkZuZ4HrdvVkRcTMaJys5cdVZUM4gBz3qiS368J6gN8XdVyK5YKk4AF7R97Xd5Fc5",
       "sol": 0.00006,
-      "tokens": 2061.586646,
-      "burned": 2061.586646,
-      "minBurned": "2051278712",
-      "timestamp": 1791579843000,
+      "tokens": 1878.974998,
+      "burned": 1878.974998,
+      "minBurned": "1869580123",
+      "timestamp": 1791583144000,
       "settlement": {
-        "signature": "4EXYeTiNPwTFttNTPEj5LsY2W1HeD7rjqCZYpqZRXmiB4M3ZNGs1FxEU9gnJbJPPhSuggKMdkfSUdYgcnG62YwEu",
-        "round": 59719327,
+        "signature": "5GM5NH9e2fNyJgQYTq5w5EUXkZuZ4HrdvVkRcTMaJys5cdVZUM4gBz3qiS368J6gN8XdVyK5YKk4AF7R97Xd5Fc5",
+        "round": 59719437,
         "winner": "AfZVRXAetWfM1wkDJvmJX7DFc9ohXZSFMEX55jd3EUGB",
         "address": "AfZVRXAetWfM1wkDJvmJX7DFc9ohXZSFMEX55jd3EUGB",
-        "reward": 0.000120069,
-        "timestamp": 1791579840000,
+        "reward": 0.000120076,
+        "timestamp": 1791583140000,
         "rolledOver": false
       },
       "warning": null,
       "receipt": {
-        "signature": "4EXYeTiNPwTFttNTPEj5LsY2W1HeD7rjqCZYpqZRXmiB4M3ZNGs1FxEU9gnJbJPPhSuggKMdkfSUdYgcnG62YwEu",
-        "slot": 1166,
-        "blockTime": 1791579843,
+        "signature": "5GM5NH9e2fNyJgQYTq5w5EUXkZuZ4HrdvVkRcTMaJys5cdVZUM4gBz3qiS368J6gN8XdVyK5YKk4AF7R97Xd5Fc5",
+        "slot": 3924,
+        "blockTime": 1791583144,
         "confirmed": true,
         "error": null,
         "fee": 0.000005,
         "source": "rpc",
         "logs": [
           "Program 21o5fdkHwzaneRWcXKVsLretZCEFvwL4veGqWmvFNDS2 invoke [1]",
-          "Program log: round settled; reward 120069; next 59719328",
+          "Program log: round settled; reward 120076; next 59719438",
           "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
           "Program log: Instruction: Burn",
           "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 4660 of 192887 compute units",
           "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
-          "Program log: manual buyback; lamports 60000; burned 2061586646",
+          "Program log: manual buyback; lamports 60000; burned 1878974998",
           "Program 21o5fdkHwzaneRWcXKVsLretZCEFvwL4veGqWmvFNDS2 consumed 14134 of 200000 compute units",
           "Program 21o5fdkHwzaneRWcXKVsLretZCEFvwL4veGqWmvFNDS2 success"
         ],
@@ -667,7 +667,7 @@
               "AfZVRXAetWfM1wkDJvmJX7DFc9ohXZSFMEX55jd3EUGB",
               "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
             ],
-            "data": "3PR5thijL9cmzz2zXuZJSFh",
+            "data": "3PR5thijL9cmvDZC2biE8G7",
             "programId": "21o5fdkHwzaneRWcXKVsLretZCEFvwL4veGqWmvFNDS2",
             "stackHeight": null
           }
@@ -675,21 +675,21 @@
         "balances": [
           {
             "address": "6WLks7LzMcqf8vMRWv9zeYWPhGLukXncouhZdViihMVV",
-            "before": 4.999985,
-            "after": 4.99998,
+            "before": 4.99994,
+            "after": 4.999935,
             "change": -0.000005
           },
           {
             "address": "2TMmtncFvHZL31kerYieZkkhzxhrEWTqfh841AdN66kK",
-            "before": 0.611546582,
-            "after": 0.611426513,
-            "change": -0.000120069
+            "before": 2.064413763,
+            "after": 2.064293687,
+            "change": -0.000120076
           },
           {
             "address": "AfZVRXAetWfM1wkDJvmJX7DFc9ohXZSFMEX55jd3EUGB",
-            "before": 99.92794572,
-            "after": 99.928065789,
-            "change": 0.000120069
+            "before": 99.63587333,
+            "after": 99.635993406,
+            "change": 0.000120076
           }
         ],
         "preTokenBalances": [
@@ -699,10 +699,10 @@
             "owner": "2TMmtncFvHZL31kerYieZkkhzxhrEWTqfh841AdN66kK",
             "programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
             "uiTokenAmount": {
-              "amount": "978685981729573",
+              "amount": "931027874716804",
               "decimals": 6,
-              "uiAmount": 978685981.729573,
-              "uiAmountString": "978685981.729573"
+              "uiAmount": 931027874.716804,
+              "uiAmountString": "931027874.716804"
             }
           }
         ],
@@ -713,10 +713,10 @@
             "owner": "2TMmtncFvHZL31kerYieZkkhzxhrEWTqfh841AdN66kK",
             "programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
             "uiTokenAmount": {
-              "amount": "978683920142927",
+              "amount": "931025995741806",
               "decimals": 6,
-              "uiAmount": 978683920.142927,
-              "uiAmountString": "978683920.142927"
+              "uiAmount": 931025995.741806,
+              "uiAmountString": "931025995.741806"
             }
           }
         ],

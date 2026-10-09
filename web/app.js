@@ -429,11 +429,12 @@ function parseBalance(address, lamports, tokens) {
   try { return { address, lamports: BigInt(lamports.lamports), tokens: BigInt(tokens.amount), ataExists: tokens.exists === true, at: Date.now() }; }
   catch { throw userError('The wallet balance could not be read. Nothing was sent. Try again.'); }
 }
-async function refreshBalances() {
+async function refreshBalances({ fresh = false } = {}) {
   const address = Wallet?.current()?.address;
   if (!address) { walletBalance = emptyBalance(); renderWallet(); renderTrade(); return; }
   try {
-    const [lamports, tokens] = await Promise.all([api(`/api/chain/balance?address=${encodeURIComponent(address)}`), api(`/api/chain/token-balance?owner=${encodeURIComponent(address)}`)]);
+    const query = fresh ? '&fresh=1' : '';
+    const [lamports, tokens] = await Promise.all([api(`/api/chain/balance?address=${encodeURIComponent(address)}${query}`), api(`/api/chain/token-balance?owner=${encodeURIComponent(address)}${query}`)]);
     if (Wallet.current()?.address !== address) return;
     walletBalance = parseBalance(address, lamports, tokens);
   } catch (error) {
@@ -658,6 +659,8 @@ async function submitWalletTrade() {
     if (outcome.state === 'confirmed') {
       $('trade-message').className = 'trade-message success';
       $('trade-message').innerHTML = `Confirmed on ${esc(networkPhrase())}. ${receiptButton(signature)}`;
+      // The balance changed, and the percentage presets read it. Ask the server for a read past its two-second cache.
+      refreshBalances({ fresh: true });
       toast(plan.side === 'buy' && check.qualifies ? 'Your buy is confirmed and qualifies for the last-buyer spot.' : `${plan.side === 'buy' ? 'Buy' : 'Sell'} confirmed.`);
       // The submit button is disabled while confirming, so move focus to the confirmation instead.
       $('trade-message').focus();

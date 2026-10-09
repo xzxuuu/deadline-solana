@@ -16,6 +16,7 @@
     "test:review": "node tests/review-contract.mjs",
     "test:public": "node scripts/test-public.mjs",
     "test:http": "node tests/http.integration.mjs",
+    "test:browser": "node tests/browser-trade.mjs",
     "test:boundary": "node tests/contract.boundary.mjs",
     "test:boundary-review": "node tests/boundary-review.mjs",
     "fresh-chain": "node scripts/fresh-chain-check.mjs",

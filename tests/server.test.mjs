@@ -113,6 +113,18 @@ test('/api/chain/blockhash returns a blockhash and a last valid block height', a
   assert.equal((await get(publicApp, '/api/chain/blockhash?x=1')).status, 400);
 });
 
+test('a balance read with fresh=1 skips the two-second cache, and any other fresh value is refused', async () => {
+  const address = Keypair.generate().publicKey;
+  market.rpc.setAccount(address, { lamports: 1_000_000_000 });
+  assert.deepEqual((await json(publicApp, `/api/chain/balance?address=${address.toBase58()}`)).result, { lamports: '1000000000' });
+  market.rpc.setAccount(address, { lamports: 2_000_000_000 });
+  assert.deepEqual((await json(publicApp, `/api/chain/balance?address=${address.toBase58()}`)).result, { lamports: '1000000000' }, 'the cache still answers inside its window');
+  assert.deepEqual((await json(publicApp, `/api/chain/balance?address=${address.toBase58()}&fresh=1`)).result, { lamports: '2000000000' });
+  assert.equal((await json(publicApp, `/api/chain/token-balance?owner=${address.toBase58()}&fresh=1`)).status, 200);
+  for (const value of ['0', 'true', '']) assert.equal((await json(publicApp, `/api/chain/balance?address=${address.toBase58()}&fresh=${value}`)).status, 400, `fresh=${value}`);
+  assert.equal((await json(publicApp, `/api/chain/blockhash?fresh=1`)).status, 400, 'blockhash has no fresh option');
+});
+
 test('/api/chain/balance returns lamports as a decimal string and validates the address strictly', async () => {
   const address = Keypair.generate().publicKey;
   market.rpc.setAccount(address, { lamports: 1_234_567_890 });
