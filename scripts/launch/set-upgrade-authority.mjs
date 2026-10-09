@@ -12,6 +12,7 @@ import { PublicKey } from '@solana/web3.js';
 import {
   Checks, LaunchError, banner, checkCluster, commitmentFor, connect, dryRunFooter, firstDuplicate, gate, labKeySet, loadKeypair, parseArgs, parsePublicKey,
   printCommand, readBinary, refuse, refuseLabKey, resolveNetwork, run, runCli, solanaVersion, sleep,
+  rpcConfigFile,
 } from './lib.mjs';
 import { readProgram, readState, verifyMarket } from './onchain.mjs';
 
@@ -88,7 +89,8 @@ await run(async () => {
   const cliArgs = ['program', 'set-upgrade-authority', programId.toBase58()];
   if (newAuthority) cliArgs.push('--new-upgrade-authority', newAuthority.toBase58(), '--skip-new-upgrade-authority-signer-check');
   else cliArgs.push('--final');
-  cliArgs.push('--upgrade-authority', authority.file, '--keypair', authority.file, '--url', net.rpc, '--commitment', commitment);
+  cliArgs.unshift('--config', rpcConfigFile(net, solana));
+  cliArgs.push('--upgrade-authority', authority.file, '--keypair', authority.file, '--commitment', commitment);
   console.log('\nCommand:');
   printCommand(solana, cliArgs, net);
   if (!execute) {

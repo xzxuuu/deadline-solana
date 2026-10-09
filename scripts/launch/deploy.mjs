@@ -6,8 +6,13 @@
 import {
   Checks, DEFAULT_SO, banner, checkCluster, commitmentFor, connect, dryRunFooter, formatSol, gate, integerOption, labKeySet, loadKeypair,
   parseArgs, printCommand, readBinary, resolveNetwork, run, runCli, settings, sha256, sleep, solanaVersion, refuse, LaunchError,
+  rpcConfigFile,
 } from './lib.mjs';
 import { estimateLaunchCost, readProgram } from './onchain.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { Keypair } from '@solana/web3.js';
 
 const USAGE = `Usage: node scripts/launch/deploy.mjs --network <localnet|devnet|mainnet-beta> --rpc <url>
   --deployer <keypair file>          pays for the deploy; becomes the upgrade authority
@@ -88,10 +93,15 @@ await run(async () => {
     console.log(`WARN  ${message} A real run would stop here.`);
   }
 
-  const cliArgs = ['program', 'deploy', binary.file, '--url', net.rpc, '--keypair', deployer.file, '--program-id', program.file, '--upgrade-authority', deployer.file,
+  const cliArgs = ['--config', rpcConfigFile(net, solana), 'program', 'deploy', binary.file, '--keypair', deployer.file, '--program-id', program.file, '--upgrade-authority', deployer.file,
     '--max-len', String(maxLen), '--max-sign-attempts', String(attempts), '--commitment', commitment];
   if (config.priorityFee > 0) cliArgs.push('--with-compute-unit-price', String(config.priorityFee));
-  if (bufferKey) cliArgs.push('--buffer', bufferKey.file);
+  // The buffer account holds the rent for the program data until the deploy finishes. Always give the CLI a buffer keypair
+  // this script controls. Without one the CLI makes its own and prints its seed phrase on failure. A keypair this script made
+  // is removed after a successful deploy, and kept after a failed one so the rent can be recovered.
+  const ownBuffer = !bufferKey;
+  const bufferFile = bufferKey ? bufferKey.file : path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'launch-output', net.name, 'buffers', `buffer-${Date.now()}.json`);
+  cliArgs.push('--buffer', bufferFile);
   if (args.useRpc) cliArgs.push('--use-rpc');
   console.log('\nCommand:');
   printCommand(solana, cliArgs, net);
@@ -104,12 +114,18 @@ await run(async () => {
   const version = solanaVersion(solana);
   if (!version) throw new LaunchError(`The "${solana}" command was not found. Install the Solana CLI or pass --solana-bin.`);
   console.log(`\nRunning ${version}. This takes a while on a real cluster; do not interrupt it.\n`);
+  if (ownBuffer) {
+    fs.mkdirSync(path.dirname(bufferFile), { recursive: true, mode: 0o700 });
+    fs.writeFileSync(bufferFile, JSON.stringify(Array.from(Keypair.generate().secretKey)), { mode: 0o600 });
+  }
   const code = await runCli(solana, cliArgs);
   console.log('');
+  if (code === 0 && ownBuffer) fs.rmSync(bufferFile, { force: true });
   if (code !== 0) {
+    if (ownBuffer) console.error(`The buffer keypair is kept at ${bufferFile} (mode 0600). Do not share it: it controls the buffer account.`);
     console.error(`FAILED: the Solana CLI exited with code ${code}. The deploy did not finish.`);
     console.error('A failed deploy can leave a buffer account that holds SOL, about as much as the program data rent. Nothing else was changed.');
-    console.error('To resume: if the CLI printed a recovery seed phrase, run solana-keygen recover -o buffer.json, then run this script again with --buffer buffer.json.');
+    console.error(`To resume: run this script again with --buffer ${bufferFile}.`);
     console.error('To reclaim the SOL instead (the only option if the CLI was killed, since no phrase was printed):');
     console.error(`  solana program show --buffers --buffer-authority ${deployer.file} --url <your RPC>`);
     console.error(`  solana program close --buffers --authority ${deployer.file} --keypair ${deployer.file} --recipient ${deployerKey.toBase58()} --url <your RPC>`);

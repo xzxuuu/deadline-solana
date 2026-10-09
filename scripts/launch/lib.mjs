@@ -10,6 +10,7 @@
 //      secret key is ever printed, and no key is ever generated here (rehearsal-keys.mjs does that, on localnet only).
 //   4. A key that appears in the lab directory is refused on every network, because lab keys are disposable test keys.
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { spawn, spawnSync } from 'node:child_process';
@@ -409,27 +410,55 @@ export function solanaVersion(bin = 'solana') {
   if (result.error || result.status !== 0) return null;
   return result.stdout.trim();
 }
+// The Solana CLI gets its RPC URL from a private settings file, not from the command line. A URL on the command line
+// (which can carry a provider key) is visible to every user on the machine through the process list. The file is created
+// with mode 0600 in a private temporary directory and removed when this process exits.
+export function rpcConfigFile(net, bin = 'solana') {
+  if (net.rpcConfigFile) return net.rpcConfigFile;
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'deadline-solana-'));
+  const file = path.join(dir, 'cli.yml');
+  // The CLI writes the file itself, so its format is always the one it reads.
+  const written = spawnSync(bin, ['config', 'set', '--url', net.rpc, '--config', file], { encoding: 'utf8' });
+  if (written.status !== 0 || !fs.existsSync(file)) throw new LaunchError(`Could not write the Solana CLI settings file (${scrub(written.stderr ?? '').trim().slice(0, 200)}).`);
+  fs.chmodSync(file, 0o600);
+  net.rpcConfigFile = file;
+  process.once('exit', () => { try { fs.rmSync(dir, { recursive: true, force: true }); } catch { /* best effort */ } });
+  // Refuse unless the CLI would really use the network this script checked. A mismatch here is how a deploy meant for a
+  // test cluster reaches mainnet, so the comparison is exact (ignoring a trailing slash) and the URL is never printed.
+  const effective = spawnSync(bin, ['--config', file, 'config', 'get'], { encoding: 'utf8' });
+  const shown = /RPC URL:\s*(\S+)/.exec(effective.stdout ?? '')?.[1] ?? '';
+  const norm = value => value.replace(/\/+$/, '');
+  if (effective.status !== 0 || !shown || norm(shown) !== norm(net.rpc)) {
+    throw refuse(`The Solana CLI would not use the RPC for ${net.rpcLabel} (it would use ${shown ? redactUrl(shown) : 'nothing it can read'}). Refusing to run, so nothing is sent.`);
+  }
+  return file;
+}
 // Prints a command with the RPC URL replaced by its redacted label, so a provider key is never echoed.
 export function printCommand(bin, args, net) {
-  const shown = args.map(part => part === net.rpc ? net.rpcLabel : /\s/.test(part) ? JSON.stringify(part) : part);
+  const shown = args.map(part => part === net.rpc ? net.rpcLabel : net.rpcConfigFile && part === net.rpcConfigFile ? '<RPC settings file>' : /\s/.test(part) ? JSON.stringify(part) : part);
   console.log(`  $ ${bin} ${shown.join(' ')}`);
 }
 // Runs the Solana CLI and shows its output with every registered secret (the RPC URL parts) removed. The CLI can print the full
 // RPC URL in an error, and that URL usually holds the provider key. Output is cut into lines before it is scrubbed, so a secret
 // split across two chunks is still caught. A prompt without a newline is shown after a short pause.
+// A line of 12 to 24 lowercase words is a seed phrase. The Solana CLI prints one when a deploy fails, and that phrase
+// controls the buffer account, so it is never shown.
+export function redactOutput(text) {
+  return scrub(text).replace(/^([ \t]*)([a-z]+(?: [a-z]+){11,23})[ \t]*$/gm, '$1[seed phrase redacted]');
+}
 export function runCli(bin, args) {
   return new Promise((resolve, reject) => {
     const child = spawn(bin, args, { stdio: ['inherit', 'pipe', 'pipe'], env: process.env });
     let lastOutput = Date.now();
     const forward = (stream, out) => {
       let pending = '', timer = null;
-      const flush = () => { if (pending) { out.write(scrub(pending)); pending = ''; } };
+      const flush = () => { if (pending) { out.write(redactOutput(pending)); pending = ''; } };
       stream.setEncoding('utf8');
       stream.on('data', chunk => {
         lastOutput = Date.now();
         pending += chunk;
         const cut = Math.max(pending.lastIndexOf('\n'), pending.lastIndexOf('\r'));
-        if (cut !== -1) { out.write(scrub(pending.slice(0, cut + 1))); pending = pending.slice(cut + 1); }
+        if (cut !== -1) { out.write(redactOutput(pending.slice(0, cut + 1))); pending = pending.slice(cut + 1); }
         clearTimeout(timer);
         if (pending) timer = setTimeout(flush, 400);
       });

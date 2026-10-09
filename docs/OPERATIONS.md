@@ -52,7 +52,7 @@ Properties of the units:
 | `DEADLINE_NETWORK` | `localnet`, `devnet`, or `mainnet-beta`. The RPC genesis hash is checked at start. | `localnet` |
 | `DEADLINE_PROGRAM_ID` | The program address. Required. | none |
 | `SOLANA_RPC_URL` | https on devnet and mainnet-beta. Required there. | none |
-| `PRIORITY_FEE_MICROLAMPORTS` | Priority fee on the keeper settlements, and shown to the page | `0` |
+| `PRIORITY_FEE_MICROLAMPORTS` | Priority fee on the keeper settlements, and shown to the page (0 to 5,000,000) | `0` |
 | `COMPUTE_UNIT_LIMIT` | Compute limit on the keeper settlements | `200000` |
 | `KEEPER_KEYPAIR` | Path to the keeper key file. Required in public mode. | none |
 | `KEEPER_POLL_MS` | Keeper poll floor | `1000` |

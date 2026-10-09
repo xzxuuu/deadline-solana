@@ -129,6 +129,7 @@ The scripts read key **files**. They do not take `usb://` or `ASK:` keypair URLs
 - The keeper key lives on the keeper host only. It holds a small balance. Losing it costs a new keypair and a restart.
 - A lost buyback key cannot be replaced. The buyback authority is stored in the market state at `initialize` and no instruction changes it. See [OPERATIONS.md](OPERATIONS.md), "Key custody".
 - Never put a key in git. `launch-output/`, `.local/`, and `.env` are ignored, and `.dockerignore` excludes every keypair file.
+- The launch scripts never show the RPC key or a seed phrase. Output from the Solana CLI is scrubbed before it is printed, and a line of 12 to 24 lowercase words is shown as `[seed phrase redacted]`.
 
 ### Fund them
 
@@ -212,7 +213,7 @@ Must show: a `PASS` line for each of `network`, `deployer-key`, `program-key`, `
 
 Abort if any line says `FAIL`.
 
-**4.2 Deploy.** Dry run first. It prints the exact `solana program deploy ...` command, with `--url`, `--keypair`, `--program-id`, `--upgrade-authority`, `--max-len`, and `--max-sign-attempts`.
+**4.2 Deploy.** Dry run first. It prints the exact `solana --config <RPC settings file> program deploy ...` command, with `--keypair`, `--program-id`, `--upgrade-authority`, `--max-len`, and `--max-sign-attempts`. The RPC URL is never on the command line. The script writes it to a settings file that the Solana CLI creates itself (mode 0600, removed when the script exits), and it refuses to run unless the CLI reports that same RPC. The printed command shows the RPC as scheme and host only. Each deploy keeps its own buffer keypair under `launch-output/<network>/buffers/` until the deploy succeeds (see the troubleshooting table).
 
 ```bash
 node scripts/launch/deploy.mjs --network localnet --rpc $RPC --deployer $K/deployer.json --program-keypair $K/program.json --so $SO
@@ -376,7 +377,7 @@ DEADLINE_CONFIRM_MAINNET=I-UNDERSTAND-THIS-SPENDS-REAL-SOL node scripts/launch/d
 
 Must show: `MAINNET: with --execute this spends real SOL` in the banner, the Solana CLI output, then `PASS program-executable`, `PASS upgrade-authority-is-deployer`, `PASS binary-hash`, `DEPLOY PASS`.
 
-If the CLI is slow or drops transactions, add `--use-rpc`, raise `--max-sign-attempts`, or raise the priority fee.
+If the CLI is slow or drops transactions, add `--use-rpc`, raise `--max-sign-attempts`, or raise the priority fee. The scripts refuse a priority fee above 5,000,000 micro-lamports per compute unit, the same ceiling as the server.
 
 **Abort if:** `binary-hash` says the on-chain program differs. Do not initialize. The program is upgradeable by the deployer, so you can close it and reclaim the rent (command in section 7) and then investigate.
 
@@ -477,7 +478,7 @@ Every step reads the chain first and sends only what is missing, so the first mo
 | Where it stopped | State on chain | What to do |
 |---|---|---|
 | Preflight failed | Nothing | Fix the cause. Run it again. |
-| Deploy: the CLI errored or you lost the connection | A buffer account may hold SOL (about 1.8 SOL here). No program yet. | Run `deploy.mjs` again only after you deal with the buffer. If the CLI printed a recovery seed phrase, run `solana-keygen recover -o buffer.json` and pass `--buffer buffer.json` to resume. Otherwise reclaim the SOL: `solana program show --buffers --buffer-authority <DEPLOYER_KEYPAIR> --url "$RPC"`, then `solana program close --buffers --authority <DEPLOYER_KEYPAIR> --keypair <DEPLOYER_KEYPAIR> --recipient <DEPLOYER_ADDRESS> --url "$RPC"`. A failed deploy does not burn the program keypair. (Tested on a local validator by killing the CLI mid-deploy.) |
+| Deploy: the CLI errored or you lost the connection | A buffer account may hold SOL (about 1.8 SOL here). No program yet. | Run `deploy.mjs` again with `--buffer <path>`, where `<path>` is the buffer keypair the script printed (`launch-output/<network>/buffers/buffer-….json`, mode 0600), to resume the same deploy. The script redacts any seed phrase from the CLI output, so do not look for one there. If you cannot resume, reclaim the SOL: `solana program show --buffers --buffer-authority <DEPLOYER_KEYPAIR> --url "$RPC"`, then `solana program close --buffers --authority <DEPLOYER_KEYPAIR> --keypair <DEPLOYER_KEYPAIR> --recipient <DEPLOYER_ADDRESS> --url "$RPC"`. A failed deploy does not burn the program keypair. (Tested on a local validator by killing the CLI mid-deploy.) |
 | Deploy finished but `binary-hash` failed | A program with the wrong bytes | Do not initialize. Close the program: `solana program close <PROGRAM_ID> --bypass-warning --authority <DEPLOYER_KEYPAIR> --keypair <DEPLOYER_KEYPAIR> --recipient <DEPLOYER_ADDRESS> --url "$RPC"`. A closed program address can never be used again, so start again with a new program keypair. If the loader answers "Program was deployed in this block already", wait a few seconds and run the command again. |
 | `create-market` stopped before the mint step | Nothing | Run it again. |
 | `create-market` stopped after the mint step, before `initialize` | A finished mint and pool, no market | Run it again with the same arguments. It sees the finished mint and sends only `initialize`. (Proved by the integration test.) |

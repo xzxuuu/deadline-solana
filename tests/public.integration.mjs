@@ -61,9 +61,9 @@ pass('The chain read routes answer and validate strictly');
 const library = await request('/vendor/solana-web3.js');
 assert.equal(library.status, 200);
 assert.match(library.headers['content-type'], /javascript/);
-assert.match(library.headers['cache-control'], /immutable/);
+assert.equal(library.headers['cache-control'], 'public, max-age=86400', 'vendored URLs are not versioned, so they cache for one day only');
 assert.equal((await request('/lab-wallet.js')).status, 404);
-pass('The wallet library is served immutable, and the lab wallet script is 404');
+pass('The wallet library is cached for one day, and the lab wallet script is 404');
 
 for (const route of ['/api/trade', '/api/demo', '/api/buyback', '/api/lab/airdrop', '/api/lab/relay', '/api/unknown']) {
   const response = await request(route, { method: 'POST', body: { wallet: 0, side: 'buy', amount: '0.05', enabled: true } });

@@ -23,7 +23,9 @@ const REAL_CLUSTERS = Object.freeze({ ...GENESIS_HASHES, testnet: TESTNET_GENESI
 export const DEFAULT_LOCAL_RPC = 'http://127.0.0.1:18899';
 const LOCAL_HOSTNAMES = ['localhost', '127.0.0.1', '[::1]'];
 const DEPLOYMENT_MODES = ['lab', 'public'];
-const MAX_PRIORITY_FEE_MICROLAMPORTS = 100_000_000;
+// One ceiling for every tool, the same as the launch scripts. 5,000,000 micro-lamports per unit is about 0.001 SOL on a
+// 200,000-unit settlement.
+const MAX_PRIORITY_FEE_MICROLAMPORTS = 5_000_000;
 const MAX_COMPUTE_UNIT_LIMIT = 1_400_000;
 
 // DEADLINE_MODE: "public" is the default and is read-only. It loads, generates, and funds no keys. "lab" runs the

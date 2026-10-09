@@ -158,6 +158,36 @@ async function untilRoundEnds() {
   throw new Error('The round did not end.');
 }
 
+// A stand-in for the Solana CLI. It writes and reads its settings file the way the real CLI does. A deploy fails after printing
+// the RPC URL in two pieces and a seed phrase, as a failing CLI can. FAKE_SOLANA_REPORTS makes `config get` report another RPC.
+function writeFakeSolana() {
+  const fake = path.join(SCRATCH, 'fake-solana.mjs');
+  const fakeLines = [
+    '#!/usr/bin/env node',
+    "import fs from 'node:fs';",
+    'const args = process.argv.slice(2);',
+    "if (args[0] === '--version') { console.log('solana-cli fake 1.0'); process.exit(0); }",
+    "const at = args.indexOf('--config');",
+    'const configFile = args[at + 1];',
+    'const rest = args.filter((_, i) => i !== at && i !== at + 1);',
+    "const readUrl = () => JSON.parse(fs.readFileSync(configFile, 'utf8').split('\\n').find(line => line.startsWith('json_rpc_url:')).slice('json_rpc_url:'.length).trim());",
+    "if (rest[0] === 'config' && rest[1] === 'set') {",
+    "  fs.writeFileSync(configFile, 'json_rpc_url: ' + JSON.stringify(rest[rest.indexOf('--url') + 1]) + '\\n');",
+    '  process.exit(0);',
+    '}',
+    "if (rest[0] === 'config' && rest[1] === 'get') {",
+    "  console.log('Config File: ' + configFile + '\\nRPC URL: ' + (process.env.FAKE_SOLANA_REPORTS || readUrl()));",
+    '  process.exit(0);',
+    '}',
+    'const url = readUrl();',
+    "process.stdout.write('using ' + url + '\\n');",
+    "process.stderr.write('error sending request for url (' + url.slice(0, 40));",
+    "setTimeout(() => { process.stderr.write(url.slice(40) + ')\\n'); process.stderr.write('legal winner thank year wave sausage worth useful legal winner thank yellow\\n'); process.exit(1); }, 60);",
+  ];
+  fs.writeFileSync(fake, fakeLines.join('\n') + '\n', { mode: 0o755 });
+  return fake;
+}
+
 async function main() {
   console.log(`launch rehearsal: scratch ${SCRATCH}, validator ${RPC}`);
   for (const name of ['solana', 'solana-test-validator']) {
@@ -282,7 +312,8 @@ async function main() {
   // -- Dry runs send nothing
   await check('deploy without --execute prints the command and sends nothing', async () => {
     const result = ok(cli('deploy.mjs', [...net, ...deployArgs]), /DRY RUN complete/);
-    assert.match(result.out, /\$ solana program deploy/);
+    assert.match(result.out, /\$ solana --config <RPC settings file> program deploy/);
+    assert.doesNotMatch(result.out, /--url/);
     assert.match(result.out, /--max-sign-attempts/);
     assert.match(result.out, /--upgrade-authority/);
     assert.deepEqual(await snapshot(watched, watchedAccounts), before);
@@ -502,7 +533,7 @@ async function main() {
   });
   await check('set-upgrade-authority --final dry run verifies the market, prints the command, and changes nothing', async () => {
     const result = ok(cli('set-upgrade-authority.mjs', [...authorityArgs('deployer'), '--final', ...confirm]), /DRY RUN complete/);
-    assert.match(result.out, /\$ solana program set-upgrade-authority .* --final/);
+    assert.match(result.out, /\$ solana --config <RPC settings file> program set-upgrade-authority .* --final/);
     assert.match(result.out, /PASS {2}binary-hash/);
     assert.deepEqual(await snapshot({ ...watched, multisig: multisig.publicKey }, watchedAccounts), before);
   });
@@ -630,25 +661,34 @@ async function main() {
   });
 
   // -- The RPC URL usually holds the provider key. It must never reach the screen, even when the Solana CLI prints it.
-  await check('the Solana CLI wrapper removes the RPC key from the printed command and from anything the CLI prints, even when split across chunks', async () => {
+  await check('the Solana CLI wrapper removes the RPC key and any seed phrase from what it prints, even when split across chunks, and a failed deploy keeps its buffer keypair private', async () => {
     const program5 = Keypair.generate();
     writeKey(keyFile('program5'), program5);
-    const fake = path.join(SCRATCH, 'fake-solana.mjs');
-    fs.writeFileSync(fake, `#!/usr/bin/env node
-const args = process.argv.slice(2);
-if (args[0] === '--version') { console.log('solana-cli fake 1.0'); process.exit(0); }
-const url = args[args.indexOf('--url') + 1];
-process.stdout.write('using ' + url + '\\n');
-process.stderr.write('error sending request for url (' + url.slice(0, 40));
-setTimeout(() => { process.stderr.write(url.slice(40) + ')\\n'); process.exit(1); }, 60);
-`, { mode: 0o755 });
+    const fake = writeFakeSolana();
     const secretRpc = `${RPC}/PROVIDERKEY123456?api-key=SECRETVALUE789`;
     const result = refused(cli('deploy.mjs', ['--network', 'localnet', '--rpc', secretRpc, '--deployer', keyFile('deployer'), '--program-keypair', keyFile('program5'), '--so', so, '--solana-bin', fake, '--execute']), /Solana CLI exited with code 1/, 1);
     assert.doesNotMatch(result.out, /PROVIDERKEY123456|SECRETVALUE789/, 'the key must not be printed');
     assert.match(result.out, /\[redacted\]/, 'the CLI output was scrubbed');
-    assert.ok(result.out.includes(`$ ${fake} program deploy`), 'the command was printed');
+    assert.ok(result.out.includes(`$ ${fake} --config <RPC settings file> program deploy`), 'the command was printed');
     assert.match(result.out, /http:\/\/127\.0\.0\.1:28899\/\.\.\./, 'the printed command shows scheme and host only');
+    assert.doesNotMatch(result.out, /legal winner thank year/, 'a seed phrase is never shown');
+    assert.match(result.out, /\[seed phrase redacted\]/, 'the seed phrase line was replaced');
+    const kept = /kept at (\S+) \(mode 0600\)/.exec(result.out);
+    assert.ok(kept, 'a failed deploy keeps its buffer keypair and says where');
+    assert.equal(fs.statSync(kept[1]).mode & 0o777, 0o600, 'the kept buffer keypair is private');
+    fs.rmSync(kept[1], { force: true });
     assert.equal(await connection.getAccountInfo(program5.publicKey, 'confirmed'), null, 'nothing was deployed');
+  });
+
+  // -- The Solana CLI must use the RPC this script checked. A CLI that would send somewhere else is refused before anything is sent.
+  await check('a Solana CLI that would use another RPC is refused before anything is sent', async () => {
+    const program6 = Keypair.generate();
+    writeKey(keyFile('program6'), program6);
+    const fake = writeFakeSolana();
+    const result = refused(cli('deploy.mjs', ['--network', 'localnet', '--rpc', RPC, '--deployer', keyFile('deployer'), '--program-keypair', keyFile('program6'), '--so', so, '--solana-bin', fake, '--execute'], { FAKE_SOLANA_REPORTS: 'https://liar.example.invalid/MAINNETKEY' }), /would not use the RPC/);
+    assert.doesNotMatch(result.out, /MAINNETKEY/, 'the reported URL is not printed in full');
+    assert.match(result.out, /liar\.example\.invalid\/\.\.\./, 'only the scheme and host of the reported URL are shown');
+    assert.equal(await connection.getAccountInfo(program6.publicKey, 'confirmed'), null, 'nothing was deployed');
   });
 
   // -- Recovery: a program deployed with the wrong bytes is closed while the deployer is the authority, and its address is gone for good

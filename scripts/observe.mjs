@@ -6,7 +6,7 @@ import { ReadOnlyRpc } from '../pump/rpc.mjs';
 import { ObservationStore,acquireLock } from '../pump/store.mjs';
 import { PumpObserver } from '../pump/observer.mjs';
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
-const args=process.argv.slice(2);let once=false,config={},acknowledge=null;let directory=process.env.OBSERVER_DATA_DIR||path.join(ROOT,'.local','observer');let rpcUrl=process.env.OBSERVER_RPC_URL||'https://api.mainnet-beta.solana.com';let pollMs=Number(process.env.OBSERVER_POLL_MS||15000);
+const args=process.argv.slice(2);let once=false,config={},acknowledge=null;let directory=process.env.OBSERVER_DATA_DIR||path.join(process.env.DEADLINE_LOCAL_DIR?path.resolve(process.env.DEADLINE_LOCAL_DIR):path.join(ROOT,'.local'),'observer');let rpcUrl=process.env.OBSERVER_RPC_URL||'https://api.mainnet-beta.solana.com';let pollMs=Number(process.env.OBSERVER_POLL_MS||15000);
 // The target mint must come from one source. A flag never silently overrides a config file.
 const mints=new Map();
 const addMint=(value,source)=>{if(typeof value!=='string')throw new Error('Mint must be a base58 public key string.');const mint=new PublicKey(value).toBase58();if(!mints.has(mint))mints.set(mint,[]);mints.get(mint).push(source);};

@@ -256,9 +256,9 @@ test('every response carries the strict CSP, Permissions-Policy, COOP, and frame
 
 // ---- Static routes ----
 
-test('the page library is served in both modes, immutable in public and revalidated in the lab', async () => {
+test('the page library is served in both modes, cached for one day in public and revalidated in the lab', async () => {
   const web3 = fs.readFileSync(path.join(ROOT, 'node_modules/@solana/web3.js/lib/index.iife.min.js'), 'utf8');
-  for (const [app, cache] of [[publicApp, 'public, max-age=31536000, immutable'], [labApp, 'no-cache']]) {
+  for (const [app, cache] of [[publicApp, 'public, max-age=86400'], [labApp, 'no-cache']]) {
     const response = await get(app, '/vendor/solana-web3.js');
     assert.equal(response.status, 200);
     assert.match(response.headers['content-type'], /^text\/javascript/);

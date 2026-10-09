@@ -117,5 +117,6 @@ export function securityHeaders({ https = false } = {}) {
 export const CACHE_CONTROL = Object.freeze({
   api: 'no-store',
   page: 'no-cache',
-  vendor: 'public, max-age=31536000, immutable',
+  // The vendored URLs are not versioned, so an upgraded library at the same URL must reach browsers within a day.
+  vendor: 'public, max-age=86400',
 });

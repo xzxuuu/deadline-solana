@@ -338,7 +338,7 @@ function limited(res, limiter, client, message) {
   return true;
 }
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.json': 'application/json; charset=utf-8', '.ttf': 'font/ttf', '.woff2': 'font/woff2' };
-// Vendored libraries are served from node_modules. Their URLs are fixed, and the public build marks them immutable.
+// Vendored libraries are served from node_modules. Their URLs are not versioned, so they are cached for one day, not forever.
 const VENDOR = {
   'vendor/charts.js': path.join(ROOT, 'node_modules', 'lightweight-charts', 'dist', 'lightweight-charts.standalone.production.js'),
   'vendor/solana-web3.js': path.join(ROOT, 'node_modules', '@solana', 'web3.js', 'lib', 'index.iife.min.js'),
