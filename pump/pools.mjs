@@ -1,6 +1,6 @@
 // Resolve pool metadata only. Discovery cannot grant fee custody or eligibility.
 import { PublicKey } from '@solana/web3.js';
-import { TOKEN_PROGRAM_ID, TOKEN_2022_PROGRAM_ID } from '@solana/spl-token';
+import { TOKEN_PROGRAM_ID, TOKEN_2022_PROGRAM_ID } from '../chain/spl.mjs';
 import { PROGRAMS, NATIVE_MINT, ZERO, extractEvents, decodeAccount } from './decode.mjs';
 
 const tokenPrograms = new Set([TOKEN_PROGRAM_ID.toBase58(), TOKEN_2022_PROGRAM_ID.toBase58()]);

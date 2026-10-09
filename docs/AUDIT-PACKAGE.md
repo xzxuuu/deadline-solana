@@ -158,6 +158,8 @@ Several internal review rounds ran over the program, the adapter, the server, th
 | Observer | Coverage and ordering gaps in the Pump observer | Fixed or marked as halts that need operator review. Out of scope for the program |
 | Tests and evidence | No automated gate for the live suites; claims beyond saved evidence | Gated unit suite; live suites documented with their requirements |
 | Launch process | No tooling or runbook for a mainnet launch | `scripts/launch/`, `docs/LAUNCH.md`, `docs/OPERATIONS.md`, and a full rehearsal test |
+| Live suites and the lab app | The lab app settles expired rounds itself, so the live suites raced it and failed. The docs said to leave the app running | The three settling suites refuse to start while a lab app answers (`tests/lab-guard.mjs`, tested). The docs say to run them with only the validator running |
+| Runtime dependencies (`npm audit`) | `@solana/spl-token` loaded at runtime pulled in `bigint-buffer`, which has a high advisory with no fixed release. web3.js 1.98.4 and its `jayson`, `stream-json` and `uuid` chain have moderate advisories | spl-token is out of the runtime: `chain/spl.mjs` replaces its encoders and decoders, and `tests/spl-compat.test.mjs` checks them byte for byte against the package. The web3.js residual is open (see below) |
 
 Open items the author knows about:
 
@@ -166,6 +168,7 @@ Open items the author knows about:
 - The systemd, Docker and Caddy files in `deploy/` were written on macOS and not run on Linux.
 - The devnet rehearsal in LAUNCH section 5 must be completed on a real cluster before mainnet. The launch tooling was run against a local validator only.
 - A regulatory review is the owner's responsibility. A paid last-buyer prize game can fall under gambling or prize rules.
+- `@solana/web3.js` 1.98.4 has moderate advisories in its JSON-RPC chain (`jayson`, `stream-json`, `uuid`). No 1.x release is clear of them (1.99.0 is still in range), and the npm fix is web3.js 3.x, a breaking change. It needs its own migration and a full retest. The runtime uses it to read RPC responses and to build transactions.
 
 ## 8. Build, reproduce and test
 
@@ -195,7 +198,7 @@ Run everything from the repository root. None of these commands touches a public
 | Program unit tests | `CARGO_NET_OFFLINE=true cargo test --locked --manifest-path contracts/onebuy/Cargo.toml` (also `npm run test:program`) | Rust | 24 tests: layout, authority rules, payout rules, guard, solvency, whole-instruction model with a fake runtime |
 | Launch rehearsal | `node tests/launch.integration.mjs` | Validator (it starts its own on RPC port 28899, websocket 28900, faucet 28901, dynamic ports 28910 to 28930), `solana` CLI, and either `LAUNCH_TEST_SO=<binary>` or `cargo-build-sbf` | The whole launch: keys, preflight, deploy, create-market, verify-market, rehearsal trades, buyback and its guard, hand-over, finalize, closed-program recovery, and every refusal guard. Prints one `PASS` line per check. Uses a scratch lab directory, never `.local` |
 | Public server check | `npm run test:public` | Validator at port 18899 with a deployed program (`npm run chain:start`, then `npm run chain:deploy`) | A public server on a free port in 4400 to 4410 refuses every POST and exposes no key |
-| Lab live suites | Start the lab with `npm run local` and leave it running. Then `npm run test:contract`, `node tests/contract.boundary.mjs`, `npm run test:review`, `node tests/boundary-review.mjs`, `node tests/http.integration.mjs` | Validator at 18899, the lab app at 4317 | Buys, sells, fees, leader, rollover, 80/20, buyback authority and its guard, boundary settlement, adversarial simulations, HTTP checks. `contracts/README.md` and `README.md` list what each needs; some need the lab keeper stopped |
+| Lab live suites | Stop the lab app and keep only the validator running: `npm run chain:start`, then `npm run chain:deploy` if the program is not deployed. Then `npm run test:contract`, `node tests/contract.boundary.mjs`, `npm run test:review`, `node tests/boundary-review.mjs`. Start the app (`npm run local`) only for `node tests/http.integration.mjs` | Validator at 18899; the lab app at 4317 for the HTTP checks only | Buys, sells, fees, leader, rollover, 80/20, buyback authority and its guard, boundary settlement, adversarial simulations, HTTP checks. `contracts/README.md` and `README.md` list what each needs. The three suites that settle rounds refuse to start while the lab app answers |
 | Fresh-chain check | `DEADLINE_LOCAL_DIR=<empty scratch dir> node scripts/fresh-chain-check.mjs --confirm-reset` | Validator (it starts its own on ports 48899 and up) | Pre-funded `initialize` ends at exactly rent, and the opening state is as documented |
 
 The lab suites write evidence files under `.local/` and `artifacts/`. Point `DEADLINE_LOCAL_DIR` at a scratch directory to keep a run out of the repository's saved evidence.

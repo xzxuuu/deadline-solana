@@ -7,7 +7,9 @@ import { Connection, Keypair, PublicKey, SystemProgram, Transaction, Transaction
 import { TOKEN_PROGRAM_ID, createAssociatedTokenAccountIdempotentInstruction, getAssociatedTokenAddressSync } from '@solana/spl-token';
 import { buybackInstruction, decodeState, winnerAccountFor } from '../chain/instructions.mjs';
 import { DEFAULT_LOCAL_RPC, localDirFrom } from '../chain/network.mjs';
+import { refuseWhileLabAppRuns } from './lab-guard.mjs';
 
+await refuseWhileLabAppRuns();
 const local = localDirFrom(process.env);
 const rpc = process.env.SOLANA_RPC_URL || DEFAULT_LOCAL_RPC;
 assert.ok(['localhost', '127.0.0.1', '[::1]'].includes(new URL(rpc).hostname));

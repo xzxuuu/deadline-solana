@@ -91,7 +91,7 @@ npm run test:parity   # the browser build builds exactly the same bytes as the s
 npm run test:public   # starts a public server on a free port and runs its read-only checks
 ```
 
-The live suites need a validator and a deployed market (`npm run local`, or `npm run chain:start` then `npm run chain:deploy`):
+The live suites need a validator and a deployed market. Run them with only the validator running (`npm run chain:start`, then `npm run chain:deploy` if the program is not deployed). The three suites that settle rounds refuse to start while the lab app answers, because the app settles expired rounds itself. `npm run test:http` needs the app running (`npm run local`):
 
 ```bash
 npm run test:contract          # trading, fees, leader, rollover, 80/20, buyback authority, price guard, vault identity

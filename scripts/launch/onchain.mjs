@@ -1,12 +1,11 @@
 // Reading and checking the on-chain state of a DEADLINE deployment. Shared by preflight, deploy, create-market,
 // verify-market, and set-upgrade-authority. Everything here is read-only.
 import { PublicKey, SystemProgram } from '@solana/web3.js';
-import { AuthorityType, createInitializeMint2Instruction, createMintToCheckedInstruction, createSetAuthorityInstruction } from '@solana/spl-token';
-import { BPF_LOADER_UPGRADEABLE_ID, TOKEN_PROGRAM_ID, STATE_SIZE, MAGIC, ataAddress, createAtaIdempotentInstruction, deriveAddresses, decodeState } from '../../chain/instructions.mjs';
+import { MINT_SIZE, TOKEN_ACCOUNT_SIZE, newMintInstructions, parseMint, parseTokenAccount } from '../../chain/spl.mjs';
+import { BPF_LOADER_UPGRADEABLE_ID, TOKEN_PROGRAM_ID, STATE_SIZE, MAGIC, deriveAddresses, decodeState } from '../../chain/instructions.mjs';
 import { TOTAL_SUPPLY, formatSol, formatTokens, sha256 } from './lib.mjs';
 
-export const MINT_SIZE = 82;
-export const TOKEN_ACCOUNT_SIZE = 165;
+export { MINT_SIZE, TOKEN_ACCOUNT_SIZE, parseMint, parseTokenAccount };
 export const PROGRAM_ACCOUNT_SIZE = 36;
 export const BUFFER_HEADER_SIZE = 37;
 export const PROGRAM_DATA_HEADER_SIZE = 45;
@@ -27,24 +26,6 @@ export function parseProgramData(data) {
   if (data.length < PROGRAM_DATA_HEADER_SIZE || data.readUInt32LE(0) !== 3 || data[12] > 1) return null;
   return { slot: data.readBigUInt64LE(4), authority: data[12] === 1 ? keyText(data.subarray(13, 45)) : null };
 }
-export function parseMint(data) {
-  if (data.length !== MINT_SIZE) return null;
-  return {
-    mintAuthority: data.readUInt32LE(0) === 1 ? keyText(data.subarray(4, 36)) : null,
-    supply: data.readBigUInt64LE(36), decimals: data[44], initialized: data[45] === 1,
-    freezeAuthority: data.readUInt32LE(46) === 1 ? keyText(data.subarray(50, 82)) : null,
-  };
-}
-export function parseTokenAccount(data) {
-  if (data.length !== TOKEN_ACCOUNT_SIZE) return null;
-  return {
-    mint: keyText(data.subarray(0, 32)), owner: keyText(data.subarray(32, 64)), amount: data.readBigUInt64LE(64),
-    delegate: data.readUInt32LE(72) === 1 ? keyText(data.subarray(76, 108)) : null,
-    state: data[108], delegatedAmount: data.readBigUInt64LE(121),
-    closeAuthority: data.readUInt32LE(129) === 1 ? keyText(data.subarray(133, 165)) : null,
-  };
-}
-
 // The program image inside the ProgramData bytes. ProgramData is zero-padded up to its reserved size, and an SBF ELF
 // can itself end in zero bytes, so trimming zeros is not exact. An ELF ends where its section header table ends. When that
 // is consistent with the padding, this returns the exact image and its sha256, which equals sha256sum of the built file.
@@ -92,14 +73,7 @@ export async function readState(connection, programId, commitment = 'confirmed')
 // create the mint (6 decimals, authority = deployer, no freeze authority), create the pool token account owned by the state
 // PDA, mint the whole supply into it, then revoke the mint authority. Signers: the deployer and the mint keypair.
 export function mintSetupInstructions({ deployer, mint, state, mintRent }) {
-  const pool = ataAddress(state, mint);
-  return [
-    SystemProgram.createAccount({ fromPubkey: deployer, newAccountPubkey: mint, lamports: Number(mintRent), space: MINT_SIZE, programId: TOKEN_PROGRAM_ID }),
-    createInitializeMint2Instruction(mint, 6, deployer, null),
-    createAtaIdempotentInstruction({ payer: deployer, ata: pool, owner: state, mint }),
-    createMintToCheckedInstruction(mint, pool, deployer, TOTAL_SUPPLY, 6),
-    createSetAuthorityInstruction(mint, deployer, AuthorityType.MintTokens, null),
-  ];
+  return newMintInstructions({ payer: deployer, mint, owner: state, amount: TOTAL_SUPPLY, decimals: 6, rent: mintRent });
 }
 
 // What the deployer needs, in lamports. The Solana CLI parks the program in a temporary buffer account that is as large as

@@ -53,7 +53,7 @@ Guards that apply to every script above:
 
 | Tool | Version used here | Notes |
 |---|---|---|
-| Node.js | 24 or newer | `npm ci` installs the only three dependencies. |
+| Node.js | 24 or newer | `npm ci` installs three npm packages: `@solana/web3.js` and `lightweight-charts` at runtime, and `@solana/spl-token`, which only the tests load. |
 | Rust and Cargo | stable | For the program build. |
 | Solana CLI (Agave) | 2.2.20 | `solana`, `solana-keygen`, `cargo-build-sbf`, `solana-test-validator`. |
 | SBF platform tools | v1.57 | The build passes `--tools-version v1.57`. The first build downloads them. |

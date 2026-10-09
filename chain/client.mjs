@@ -4,9 +4,9 @@ import {
   Connection, Keypair, PublicKey, SystemProgram, Transaction, SendTransactionError, TransactionInstruction,
   VersionedTransaction, LAMPORTS_PER_SOL, SYSVAR_CLOCK_PUBKEY,
 } from '@solana/web3.js';
-import { createMint, getOrCreateAssociatedTokenAccount, mintTo, setAuthority, getMint, getAccount, AuthorityType } from '@solana/spl-token';
+import { MINT_SIZE, getAssociatedTokenAddress, newMintInstructions, parseMint, parseTokenAccount } from './spl.mjs';
 import {
-  STATE_SIZE, MAGIC, ATA_PROGRAM_ID, COMPUTE_BUDGET_PROGRAM_ID, TAG, ZERO_ADDRESS,
+  STATE_SIZE, MAGIC, ATA_PROGRAM_ID, TOKEN_PROGRAM_ID, COMPUTE_BUDGET_PROGRAM_ID, TAG, ZERO_ADDRESS,
   deriveAddresses, ataAddress, createAtaIdempotentInstruction, initializeInstruction, tradeInstruction, settleInstruction,
   buybackInstruction, computeBudgetInstructions, decodeState, quoteRaw, burnQuote, winnerAccountFor,
 } from './instructions.mjs';
@@ -127,12 +127,14 @@ function assertSeparateKeys(keys, buybackKey, keeperKey) {
 
 // The saved mint and pool are reused only when setup finished for this program: the full supply sits in the
 // pool and no mint authority remains. A partial or differently sized setup is replaced by a new mint.
-async function reusableMarket(connection, saved, programId) {
+export async function reusableMarket(connection, saved, programId) {
   if (!saved || saved.programId !== programId.toBase58()) return false;
   try {
-    const mintInfo = await getMint(connection, new PublicKey(saved.mint));
-    const poolInfo = await getAccount(connection, new PublicKey(saved.pool));
-    return mintInfo.supply === TOTAL_SUPPLY && mintInfo.mintAuthority === null && poolInfo.amount === TOTAL_SUPPLY;
+    const mintAccount = await connection.getAccountInfo(new PublicKey(saved.mint));
+    const poolAccount = await connection.getAccountInfo(new PublicKey(saved.pool));
+    const mintInfo = mintAccount?.owner.equals(TOKEN_PROGRAM_ID) ? parseMint(mintAccount.data) : null;
+    const poolInfo = poolAccount?.owner.equals(TOKEN_PROGRAM_ID) ? parseTokenAccount(poolAccount.data) : null;
+    return Boolean(mintInfo?.initialized && poolInfo) && mintInfo.supply === TOTAL_SUPPLY && mintInfo.mintAuthority === null && poolInfo.amount === TOTAL_SUPPLY;
   } catch { return false; }
 }
 
@@ -275,12 +277,13 @@ export async function createChain({ mode, env = process.env, fetchImpl = globalT
     for (let i = 0; i < keys.length; i++) if (await connection.getBalance(keys[i].publicKey) < 10 * LAMPORTS_PER_SOL) await fund({ wallet:i, amount:100 });
     // Preserve mint metadata before program initialization so an interrupted setup can resume.
     if (!(await reusableMarket(connection, market, programId))) {
-      const mint = await createMint(connection, creator, creator.publicKey, null, 6);
-      const pool = await getOrCreateAssociatedTokenAccount(connection, creator, mint, stateAddress, true);
-      // The full supply goes to the curve pool. The creator receives nothing and buys from the curve like anyone else.
-      await mintTo(connection, creator, mint, pool.address, creator, TOTAL_SUPPLY);
-      await setAuthority(connection, creator, mint, creator, AuthorityType.MintTokens, null);
-      market = { programId:programId.toBase58(), mint:mint.toBase58(), pool:pool.address.toBase58(), createdAt:Date.now() };
+      // One transaction creates the mint and its pool. The full supply goes to the curve pool, and the creator receives
+      // nothing and buys from the curve like anyone else. The mint authority is revoked in the same transaction.
+      const mint = Keypair.generate();
+      const pool = getAssociatedTokenAddress(mint.publicKey, stateAddress);
+      const rent = await connection.getMinimumBalanceForRentExemption(MINT_SIZE);
+      await submit(newMintInstructions({ payer:creator.publicKey, mint:mint.publicKey, owner:stateAddress, amount:TOTAL_SUPPLY, decimals:6, rent }), [creator, mint]);
+      market = { programId:programId.toBase58(), mint:mint.publicKey.toBase58(), pool:pool.toBase58(), createdAt:Date.now() };
       fs.mkdirSync(path.dirname(configPath), { recursive: true });
       fs.writeFileSync(configPath, JSON.stringify(market, null, 2));
     }

@@ -2,9 +2,11 @@ import assert from 'node:assert/strict';
 import { PublicKey } from '@solana/web3.js';
 import { getMint, getAssociatedTokenAddressSync, createAssociatedTokenAccountIdempotentInstruction } from '@solana/spl-token';
 import { createChain, STATE_SIZE } from '../chain/client.mjs';
+import { refuseWhileLabAppRuns } from './lab-guard.mjs';
 import { buybackInstruction, tradeInstruction, burnQuote, winnerAccountFor, TOKEN_PROGRAM_ID } from '../chain/instructions.mjs';
 import { writeEvidence } from './evidence.mjs';
 
+await refuseWhileLabAppRuns();
 const chain=await createChain({ mode: 'lab' });
 const sleep=(ms)=>new Promise(resolve=>setTimeout(resolve,ms));
 const receipts=[];

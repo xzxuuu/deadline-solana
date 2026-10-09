@@ -1,14 +1,14 @@
 // Read-only account discovery and unsigned creator-fee instruction construction.
 // This module never loads keys, signs, simulates writes, or broadcasts transactions.
 import { PublicKey, SystemProgram, TransactionInstruction } from '@solana/web3.js';
-import { TOKEN_PROGRAM_ID, TOKEN_2022_PROGRAM_ID, ASSOCIATED_TOKEN_PROGRAM_ID,
-  getAssociatedTokenAddressSync, createAssociatedTokenAccountIdempotentInstruction } from '@solana/spl-token';
+import { TOKEN_PROGRAM_ID, TOKEN_2022_PROGRAM_ID, ASSOCIATED_TOKEN_PROGRAM_ID, getAssociatedTokenAddress } from '../chain/spl.mjs';
+import { createAtaIdempotentInstruction } from '../chain/instructions.mjs';
 import { PROGRAMS, NATIVE_MINT, ZERO, IDLS, IDL_MANIFEST, decodeAccount, eventAuthority } from './decode.mjs';
 
 const pub = value => new PublicKey(value);
 const address = value => pub(value).toBase58();
 const pda = (program, ...seeds) => PublicKey.findProgramAddressSync(seeds, pub(program))[0].toBase58();
-const ata = owner => getAssociatedTokenAddressSync(pub(NATIVE_MINT), pub(owner), true, TOKEN_PROGRAM_ID).toBase58();
+const ata = owner => getAssociatedTokenAddress(pub(NATIVE_MINT), pub(owner)).toBase58();
 const tokenProgram = TOKEN_PROGRAM_ID.toBase58();
 const systemProgram = SystemProgram.programId.toBase58();
 const associatedProgram = ASSOCIATED_TOKEN_PROGRAM_ID.toBase58();
@@ -231,7 +231,7 @@ export function buildFeeCollectionInstructions(market, { payer } = {}) {
     if (names.includes('distribute_creator_fees_v2')) result.push(instruction(PROGRAMS.pump, 'distribute_creator_fees_v2', { ...common, event_authority: derived.pumpEventAuthority, program: PROGRAMS.pump }, [true], shareholders.map(share => share.address)));
   } else {
     if (creator === derived.sharingConfig || shareholders.length !== 1 || shareholders[0].address !== creator || (market.pool && market.pool.coin_creator !== creator)) throw new Error('Direct collection recipient does not match the market creator.');
-    if (names.includes('create_associated_token_account_idempotent')) result.push(createAssociatedTokenAccountIdempotentInstruction(pub(payerAddress), pub(creatorAta), pub(creator), pub(NATIVE_MINT), TOKEN_PROGRAM_ID));
+    if (names.includes('create_associated_token_account_idempotent')) result.push(createAtaIdempotentInstruction({ payer: pub(payerAddress), ata: pub(creatorAta), owner: pub(creator), mint: pub(NATIVE_MINT) }));
     if (names.includes('collect_coin_creator_fee')) result.push(instruction(PROGRAMS.pumpAmm, 'collect_coin_creator_fee', { ...common, event_authority: derived.ammEventAuthority, program: PROGRAMS.pumpAmm }));
     if (names.includes('collect_creator_fee_v2')) result.push(instruction(PROGRAMS.pump, 'collect_creator_fee_v2', { ...common, event_authority: derived.pumpEventAuthority, program: PROGRAMS.pump }));
   }

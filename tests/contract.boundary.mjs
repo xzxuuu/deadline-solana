@@ -6,10 +6,12 @@ import path from 'node:path';
 import { PublicKey, SYSVAR_CLOCK_PUBKEY } from '@solana/web3.js';
 import { getMint } from '@solana/spl-token';
 import { createChain, STATE_SIZE } from '../chain/client.mjs';
+import { refuseWhileLabAppRuns } from './lab-guard.mjs';
 import { localDirFrom } from '../chain/network.mjs';
 import { parsedReceipt } from '../server/receipts.mjs';
 import { writeEvidence } from './evidence.mjs';
 
+await refuseWhileLabAppRuns();
 const chain=await createChain({ mode: 'lab' });
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 const results=[];
