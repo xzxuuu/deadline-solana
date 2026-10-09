@@ -1,0 +1,36 @@
+{
+  "verifiedAt": "2026-10-02T12:22:59.895Z",
+  "localHealth": {
+    "ok": true,
+    "mode": "solana-local",
+    "programId": "21o5fdkHwzaneRWcXKVsLretZCEFvwL4veGqWmvFNDS2",
+    "rpcUrl": "http://127.0.0.1:18899",
+    "error": null
+  },
+  "observer": {
+    "phase": "indexing-finalized-history",
+    "lastSuccessAt": "2026-10-02T12:22:46.069Z",
+    "events": 98,
+    "cachedTransactions": 106,
+    "wouldPayPlans": 2,
+    "totals": {
+      "accruedCreatorFeeLamports": "37307271",
+      "pendingFeeLamports": "0",
+      "rolloverLamports": "38743",
+      "plannedWinnerLamports": "29814822",
+      "plannedReserveLamports": "7453706"
+    },
+    "actualPayoutCount": 0,
+    "fundingVerified": false,
+    "executionEnabled": false,
+    "checkpointIdentityMatches": true
+  },
+  "browser": {
+    "connection": "finalized RPC connected",
+    "consoleErrors": [],
+    "desktopDocumentOverflow": false,
+    "sellAmountsRendered": true,
+    "responsiveTableContained": true,
+    "screenshot": "artifacts/pump-observer-desktop.png"
+  }
+}

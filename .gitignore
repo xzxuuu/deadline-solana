@@ -1,0 +1,11 @@
+node_modules/
+.local/
+contracts/**/target/
+.sites-runtime/
+.env
+.env.local
+.env.*.local
+observer-data/
+*.log
+.DS_Store
+launch-output/

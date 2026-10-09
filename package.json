@@ -1,0 +1,40 @@
+{
+  "name": "deadline-local",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "DEADLINE: a local Solana last-buyer game with fixed rounds and automatic payouts",
+  "scripts": {
+    "start": "node server/index.mjs",
+    "dev": "node --watch server/index.mjs",
+    "local": "node scripts/local.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:contract": "node tests/contract.integration.mjs",
+    "test:live": "node tests/contract.integration.mjs && node tests/contract.boundary.mjs && node tests/review-contract.mjs",
+    "check": "node scripts/check-syntax.mjs",
+    "verify": "npm run check && npm test",
+    "test:review": "node tests/review-contract.mjs",
+    "test:public": "node scripts/test-public.mjs",
+    "test:http": "node tests/http.integration.mjs",
+    "test:boundary": "node tests/contract.boundary.mjs",
+    "test:boundary-review": "node tests/boundary-review.mjs",
+    "fresh-chain": "node scripts/fresh-chain-check.mjs",
+    "test:program": "cargo test --locked --manifest-path contracts/onebuy/Cargo.toml",
+    "keeper": "node scripts/keeper.mjs",
+    "keeper:once": "node scripts/keeper.mjs --once",
+    "chain:start": "bash scripts/start-validator.sh --foreground",
+    "chain:deploy": "bash scripts/deploy-contract.sh",
+    "observe": "node scripts/observe.mjs",
+    "observe:once": "node scripts/observe.mjs --once",
+    "test:launch": "node tests/launch.integration.mjs",
+    "test:parity": "node --test tests/chain-parity.test.mjs"
+  },
+  "dependencies": {
+    "@solana/web3.js": "1.98.4",
+    "@solana/spl-token": "0.4.14",
+    "lightweight-charts": "4.2.3"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

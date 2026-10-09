@@ -1,0 +1,11 @@
+{
+  "mint": "ones1kqJL4mDsqExzaVYSgRZK1zAxNFQ8teuFkXAjW6",
+  "startAt": "2026-10-02T10:10:00Z",
+  "qualificationBasis": "event",
+  "minBuyLamports": "50000000",
+  "excludedWallets": ["Ca8nUdfA3vUrGgJZ9ApfhuA2LndbdW6uZYwASzzc4SwM", "8RR9GwNV4eHaX8N2kTwHsSyfCH9Jzvzuk3ktm3XxfVzf"],
+  "settlementDelaySeconds": 30,
+  "pageSize": 100,
+  "maxPages": 100,
+  "maxStoredTransactions": 100000
+}

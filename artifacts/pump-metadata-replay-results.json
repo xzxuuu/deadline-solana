@@ -1,0 +1,27 @@
+{
+  "verifiedAt": "2026-10-02T12:16:34.831Z",
+  "events": 98,
+  "financialFieldsMatchRawReplay": true,
+  "closedPlansUnchanged": true,
+  "creatorFeeLamports": "37307271",
+  "sellDisplayAmountLamports": "6442313",
+  "identityBinding": {
+    "verifiedAgainstAuthenticatedCache": true,
+    "decoderRevision": 1,
+    "accountingSchema": 1,
+    "scope": "pump-curve+canonical-sol-pump-swap",
+    "idlCommit": "cb188ce08b5069196eef1f3e4a0c43b70099793b",
+    "idlHashes": {
+      "pump": "ffe966c42f1af41652ee753fe2f1e3f7cd4077d7e6f49faf3138959c8b56064b",
+      "pump_amm": "2091433899b07d003d98118ae6cd3c628960fd393b40710b6e15bce6d0e7f2d1",
+      "pump_fees": "d87b52305fd6b2ec487d4ba1e08a49990c23fa9b8b76092b2097df0164fa3859"
+    },
+    "sourceHashes": {
+      "decode.mjs": "68831cf58710b6dbbf56e2b12220ea54b87c3f236f5725f1ac49fb53080cf842",
+      "rounds.mjs": "33f38b857f8a81b0d96e0de1fc89e2672875d1091612a5f96dad75838473f2ca",
+      "pools.mjs": "57eb726fb5c1153a4b7b4eeb98fa68781acf7c7b1e87b7a414822c4469a31d43",
+      "fees.mjs": "1c910d74a77e8a95618b0101d768713872d615ff8818af1f14d8ac5fd8cfa40d",
+      "observer.mjs": "cb982b0aff0289307dec7b1fb8db7fdd8233ad83aa810d7d075123b792063557"
+    }
+  }
+}

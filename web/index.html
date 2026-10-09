@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#020503">
+  <meta name="description" content="DEADLINE. Beat the clock. Hold the last spot. A Solana game with fixed 30-second rounds and automatic payouts.">
+  <title>DEADLINE · enter the round</title>
+  <link rel="icon" href="/assets/matrix-favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/matrix.css">
+  <script src="/vendor/charts.js" defer></script>
+  <script src="/vendor/solana-web3.js" defer></script>
+  <script src="/deadline-pins.js" defer></script>
+  <script src="/chain.js" defer></script>
+  <script src="/wallet.js" defer></script>
+  <script src="/app.js" defer></script>
+  <script src="/matrix-rain.js" defer></script>
+</head>
+<body>
+  <canvas id="matrix-rain" aria-hidden="true"></canvas>
+  <header class="header">
+    <div class="wrap nav-bar">
+      <a class="brand" href="#" aria-label="DEADLINE home"><span class="brand-mark" aria-hidden="true">[D]</span>DEADLINE<span class="brand-cursor" aria-hidden="true">_</span></a>
+      <nav aria-label="Main navigation"><a href="#activity">activity</a><a href="/observe">observer ↗</a></nav>
+      <button id="motion-toggle" class="motion-toggle" type="button" aria-pressed="true">motion: on</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <div class="network-tag"><span class="signal" id="network-signal"></span><span id="network-state">connecting to Solana</span><span class="network-mode" id="network-mode">CONNECTING</span></div>
+        <h1 id="hero-title">DEADLINE<span class="cursor" aria-hidden="true">_</span></h1>
+        <p class="tagline">Beat the clock. Hold the last spot.</p>
+      </div>
+      <p class="intro">Be the last to buy <strong>0.05 SOL</strong> or more. <br>Take <strong>80% of the round’s fees.</strong></p>
+    </section>
+
+    <section id="live" class="arena" aria-label="Live round and trading">
+      <div class="round-console">
+        <div class="console-heading"><div><span class="live-label">LIVE ROUND</span><b id="round-number">—</b></div><span class="state-chip" id="round-state">Connecting</span></div>
+        <div class="console-grid">
+          <div class="clock-cell"><p class="eyebrow">TIME REMAINING</p><div class="ring" id="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle id="ring-progress" cx="60" cy="60" r="53" pathLength="100"/></svg><div class="clock-text"><b id="countdown">0:30</b></div></div><p class="clock-caption">The clock never resets on a buy.</p></div>
+          <div class="prize-cell"><p class="eyebrow">WINNER TAKES</p><div class="prize"><b id="prize">0</b><span>SOL</span></div><p class="subtle">80% of accumulated fees</p></div>
+          <div class="leader-cell"><p class="eyebrow">LAST BUYER</p><div id="leader" class="leader"><div class="avatar empty">?</div><div><b>Nobody yet.</b><p>One qualifying buy takes the spot.</p></div></div><p class="leader-note" id="leader-note">Fixed rounds. Buys don’t extend the clock.</p></div>
+        </div>
+        <div class="console-bottom"><span><span class="prompt">&gt;</span> hold the last spot. get paid.</span><span class="bracket" aria-hidden="true">[ ENTER THE ROUND ]</span></div>
+      </div>
+
+      <div id="trade" class="panel trade-panel">
+        <div class="panel-heading"><h2>take the spot<span class="cursor" aria-hidden="true">_</span></h2><span class="small-chip" id="trade-chip" hidden>—</span></div>
+        <p id="mode-status" class="read-only-notice" role="status">Checking the server before showing trade controls.</p>
+        <p id="wallet-notice" class="read-only-notice" role="note" hidden><b>Your wallet signs every trade.</b> <span id="wallet-notice-text">This page never sees your keys, and nothing is sent until you approve it in your wallet.</span></p>
+        <form id="trade-form" novalidate hidden>
+          <div id="signer-field" class="signer-field" hidden><label for="wallet">Sign with</label><select id="wallet" name="wallet"><option value="browser">Browser wallet</option></select></div>
+          <section class="wallet-card" aria-labelledby="wallet-title">
+            <div class="wallet-heading"><span id="wallet-title" class="field-label">Your wallet</span><span id="wallet-sol">— SOL</span></div>
+            <div id="browser-wallet" class="browser-wallet">
+              <div class="wallet-actions">
+                <button type="button" id="connect-wallet" class="button ghost wallet-button" aria-expanded="false" aria-controls="wallet-picker">Connect wallet</button>
+                <button type="button" id="wallet-address" class="address-chip" hidden aria-label="Copy wallet address"><code id="wallet-address-text">—</code><span aria-hidden="true">⧉</span></button>
+                <button type="button" id="disconnect-wallet" class="link-button" hidden>Disconnect</button>
+              </div>
+              <div id="wallet-picker" class="wallet-picker" role="group" aria-label="Choose a wallet" hidden></div>
+              <button type="button" id="airdrop-wallet" class="link-button" hidden>Airdrop 5 test SOL</button>
+              <p id="wallet-message" class="wallet-message" role="status"></p>
+            </div>
+            <div class="wallet-balance"><span id="wallet-tokens">— DLINE</span></div>
+          </section>
+          <div class="trade-tabs" role="group" aria-label="Trade direction"><button type="button" class="selected" data-side="buy" aria-pressed="true">Buy</button><button type="button" data-side="sell" aria-pressed="false">Sell</button></div>
+          <div class="amount-heading"><label for="amount">Amount</label><span id="amount-unit">SOL</span></div>
+          <input id="amount" name="amount" type="number" min="0.000000001" step="any" value="0.05" inputmode="decimal" required>
+          <div id="presets" class="presets"><button type="button" data-amount="0.01">0.01 SOL</button><button type="button" data-amount="0.05" class="selected">0.05 SOL</button><button type="button" data-amount="0.1">0.1 SOL</button><button type="button" data-amount="0.5">0.5 SOL</button></div>
+          <div class="qualification" id="qualification">Qualifies for the last-buyer spot.</div>
+          <div class="quote"><div><span id="quote-label">You receive ≈</span><b id="quote-output">— DLINE</b></div><div><span>Minimum received</span><span id="quote-min">—</span></div><div><span>Creator fee</span><span id="quote-fee">0.3%</span></div></div>
+          <div id="trade-warnings" class="trade-warnings" role="status"></div>
+          <button id="submit-trade" class="button trade-submit" type="submit" disabled>buy $DLINE</button>
+          <p id="trade-message" class="trade-message" role="status" tabindex="-1">Connecting to the network…</p>
+          <p id="trade-error" class="trade-alert" role="alert" tabindex="-1"></p>
+          <details class="trade-settings" open><summary>Trade settings</summary><div class="quote"><div><label for="slippage">Slippage tolerance</label><select id="slippage"><option value="1" selected>1%</option><option value="5">5%</option><option value="10">10%</option></select></div></div></details>
+        </form>
+      </div>
+    </section>
+
+    <div class="rules-strip"><span><b>30s</b> fixed rounds</span><span><b>80%</b> winner / <b>20%</b> reserve</span><span>no buyer? fees roll over.</span></div>
+
+    <section id="round-trace" class="timeline round-trace" aria-label="Live round trace"><div class="timeline-head"><span class="eyebrow">ROUND TRACE</span><span><b id="round-buys">0</b> buys / <b id="round-volume">0 SOL</b></span></div><div class="track"><div id="timeline-progress"></div><div id="timeline-dots"></div></div><div class="timeline-axis"><span>0:00</span><span>0:10</span><span>0:20</span><span>0:30</span></div></section>
+
+    <section id="activity" class="advanced" aria-label="More market information">
+      <details class="drawer" open>
+        <summary><span class="drawer-index">01</span>activity<span class="drawer-hint">trades &amp; winners</span></summary>
+        <div class="drawer-content">
+          <div class="stats" aria-label="Lifetime statistics"><div><p class="eyebrow">TOTAL PAID</p><p class="stat-value"><b id="total-paid">0</b><span>SOL</span></p></div><div><p class="eyebrow">ROUNDS PAID</p><p class="stat-value"><b id="rounds-paid">0</b></p></div><div><p class="eyebrow">BIGGEST WIN</p><p class="stat-value"><b id="biggest-win">0</b><span>SOL</span></p></div><div><p class="eyebrow">MARKET CAP</p><p class="stat-value"><b id="market-cap">—</b><span>SOL</span></p></div></div>
+          <div class="activity-grid">
+            <div class="panel"><div class="panel-heading"><h2>trades</h2><span class="small-chip" id="trade-count">0 trades</span></div><div class="table-scroll"><table class="trades-table"><thead><tr><th>Trader</th><th>Side</th><th>SOL</th><th>Age</th><th>Receipt</th></tr></thead><tbody id="trade-rows"><tr><td colspan="5" class="empty-row">Waiting for the first trade.</td></tr></tbody></table></div></div>
+            <div id="winners" class="panel"><div class="panel-heading"><h2>winners</h2><span class="small-chip">CONFIRMED</span></div><div class="table-scroll"><table class="winners-table"><thead><tr><th>Round</th><th>Last buyer</th><th>Winning buy</th><th>Won</th><th>Payout</th></tr></thead><tbody id="winner-rows"><tr><td colspan="5" class="empty-row">The first qualifying round will appear here when it closes.</td></tr></tbody></table></div><button id="more-winners" class="more-button" hidden>Show more rounds</button></div>
+          </div>
+          <div class="terminal-panel" aria-label="Confirmed network events"><div class="terminal-title"><span>EVENT STREAM</span><span id="terminal-status">CONNECTING</span></div><div id="terminal-events"><p class="terminal-muted">Listening for confirmed transactions…</p></div></div>
+        </div>
+      </details>
+      <details id="market" class="drawer" open>
+        <summary><span class="drawer-index">02</span>market<span class="drawer-hint">price chart</span></summary>
+        <div class="drawer-content"><div class="panel chart-panel"><div class="panel-heading"><div><h2>market cap</h2><p>$DLINE / SOL · confirmed trades</p></div><div class="segments" role="group" aria-label="Chart type"><button class="selected" data-chart="area" aria-pressed="true">Line</button><button data-chart="candle" aria-pressed="false">Candles</button></div></div><div id="chart"><div id="chart-empty" class="chart-empty">Your first trade starts the chart.</div></div><div class="chart-footer"><span>bonding curve</span><span id="chart-price">—</span></div></div></div>
+      </details>
+      <details id="rules" class="drawer" open>
+        <summary><span class="drawer-index">03</span>the rules<span class="drawer-hint">how it works &amp; treasury</span></summary>
+        <div class="drawer-content rules-grid">
+          <div class="rule-copy"><h2>buy. hold. win.</h2><ol><li>Buy at least <b>0.05 SOL</b> to take the last-buyer spot.</li><li>Hold it until the fixed <b>30-second</b> round ends. A later qualifying buy replaces you.</li><li>The program pays <b>80% of the fees</b> to the winner. The other 20% enters the reserve.</li></ol><p>No qualifying buyer means a full fee rollover. Creator and treasury addresses cannot win; any other wallet can. Every DLINE starts in the curve, and the creator buys from it like any other wallet. Sells generate fees without changing the last buyer.</p><div class="demo-control" id="demo-control" hidden><label class="switch-label" for="autoplay"><input id="autoplay" type="checkbox"><span class="switch"></span><span>Demo traders</span></label><span class="subtle">test transactions through the lab server</span></div><p class="subtle">Next round in <b id="closing-countdown">0:30</b>.<span id="lab-note" hidden> The server test wallets are funded local test wallets.</span></p><div class="terminal-config" id="terminal-config"><p class="terminal-muted">Awaiting network response…</p></div></div>
+          <div class="panel treasury-panel"><div class="panel-heading"><h2>the treasury</h2><span class="small-chip">80 / 20</span></div><div class="treasury-body"><div class="treasury-metrics"><div><span>Buyback reserve</span><b id="reserve-sol">0 SOL</b></div><div><span>Tokens burned</span><b id="burned-tokens">0 DLINE</b></div><div><span>Curve liquidity</span><b id="curve-liquidity">0 SOL</b></div></div><button class="button ghost buyback" id="buyback" hidden disabled>buy back &amp; burn reserve</button><p class="subtle" id="buyback-message" role="status" hidden>Manual action. Recorded on-chain.</p><p class="subtle" id="buyback-authority">Buybacks are triggered by the buyback authority, a separate key. The treasury address is excluded from winning.</p><div class="address-row"><button class="address-link" id="copy-mint">Token mint <code id="mint-short">connecting</code><span aria-hidden="true">⧉</span></button><a class="explorer-link" id="explorer-mint" target="_blank" rel="noopener noreferrer" hidden aria-label="View the token mint on the explorer">↗</a></div><div class="address-row"><button class="address-link" id="copy-program">Program <code id="program-short">—</code><span aria-hidden="true">⧉</span></button><a class="explorer-link" id="explorer-program" target="_blank" rel="noopener noreferrer" hidden aria-label="View the program on the explorer">↗</a></div><div class="address-row"><button class="address-link" id="copy-treasury">Program vault <code id="treasury-short">—</code><span aria-hidden="true">⧉</span></button><a class="explorer-link" id="explorer-vault" target="_blank" rel="noopener noreferrer" hidden aria-label="View the program vault on the explorer">↗</a></div></div></div>
+        </div>
+      </details>
+    </section>
+  </main>
+  <footer class="wrap"><span><span class="prompt">&gt;</span> <span id="footer-note">CONNECTING TO THE NETWORK</span></span><a href="https://www.1buy.fun/" target="_blank" rel="noopener">independent 1buy.fun rebuild ↗</a></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog id="receipt-dialog"><div class="receipt-heading"><div><p class="eyebrow" id="receipt-eyebrow">TRANSACTION RECEIPT</p><h2>transaction details</h2></div><button id="close-receipt" aria-label="Close transaction details">×</button></div><div id="receipt-content">Loading…</div></dialog>
+</body>
+</html>

@@ -1,0 +1,58 @@
+{
+  "testedAt": "2026-10-02T11:41:13.730Z",
+  "unsigned": true,
+  "broadcast": false,
+  "instruction": "get_minimum_distributable_fee",
+  "result": {
+    "context": {
+      "apiVersion": "4.3.0",
+      "slot": 452599556
+    },
+    "value": {
+      "accounts": null,
+      "err": null,
+      "fee": 5000,
+      "innerInstructions": null,
+      "loadedAccountsDataSize": 10487801,
+      "loadedAddresses": {
+        "readonly": [],
+        "writable": []
+      },
+      "logs": [
+        "Program 6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P invoke [1]",
+        "Program log: Instruction: GetMinimumDistributableFee",
+        "Program data: qNiE7+u2MTQA7AkAAAAAAH9LAAAAAAAAAQ==",
+        "Program 6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P consumed 9695 of 200000 compute units",
+        "Program return: 6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P AOwJAAAAAAB/SwAAAAAAAAE=",
+        "Program 6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P success"
+      ],
+      "postBalances": [
+        7761394,
+        9296912471,
+        1417327,
+        5852160,
+        669567,
+        2590800
+      ],
+      "postTokenBalances": [],
+      "preBalances": [
+        7766394,
+        9296912471,
+        1417327,
+        5852160,
+        669567,
+        2590800
+      ],
+      "preTokenBalances": [],
+      "replacementBlockhash": null,
+      "returnData": {
+        "data": [
+          "AOwJAAAAAAB/SwAAAAAAAAE=",
+          "base64"
+        ],
+        "programId": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P"
+      },
+      "unitsConsumed": 9695
+    }
+  }
+}

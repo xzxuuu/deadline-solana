@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>one buy · thats all it takes</title>
+  <meta name="description" content="Every 30 seconds, the last buy wins 80% of the creator fees, paid automatically from the treasury. One buy. Thats all it takes.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:title" content="one buy · thats all it takes">
+  <meta property="og:description" content="Every 30 seconds, the last buy wins 80% of the creator fees. Paid automatically.">
+  <meta property="og:image" content="https://www.thelastbuy.app/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://www.thelastbuy.app/img/og.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="/img/figure.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/config.js"></script>
+  <script src="https://unpkg.com/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="bgfx" aria-hidden="true"><div class="halo"></div></div>
+
+<header class="top" id="top">
+  <div class="wrap bar">
+    <a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28"><span data-name>one buy</span></a>
+    <nav class="nav">
+      <a href="#live">live</a><a href="#market">market</a><a href="#winners">winners</a><a href="#how">how it works</a><a href="#faq">faq</a>
+    </nav>
+    <div class="actions">
+      <button class="ca" id="ca" type="button" title="Copy contract address"><span class="k">CA</span><code id="caText">Coming soon</code><svg class="copy" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 3.5V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+      <a class="icon" id="xLink" href="#" target="_blank" rel="noopener" aria-label="X" hidden><svg viewBox="0 0 24 24" width="15" height="15"><path fill="currentColor" d="M18.9 2H22l-7.5 8.6L23.3 22h-6.9l-5.4-7-6.2 7H1.7l8-9.2L1.2 2h7l4.9 6.4L18.9 2Zm-1.2 18h1.7L7.1 3.9H5.3L17.7 20Z"/></svg></a>
+      <a class="btn" id="buyTop" href="#" target="_blank" rel="noopener">buy <span data-ticker>$ONE</span></a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO: the banner, alive -->
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <a class="pill reveal" href="#how"><span class="dot"></span><span>live on solana</span><span class="sep"></span><span class="muted">a new round every <span class="rlen">30 seconds</span></span></a>
+      <h1 class="reveal d1"><span class="h1a">one buy</span></h1>
+      <p class="tagline reveal d2">thats all it takes</p>
+      <p class="lede reveal d3">Every <span class="rlen">30 seconds</span>, the last buy of <b class="minBuy">0.05 SOL</b> or more wins <b><span class="pct">80</span>% of the creator fees</b>, sent automatically from the treasury. Then the clock resets.</p>
+      <div class="cta reveal d3">
+        <a class="btn lg" id="buyHero" href="#" target="_blank" rel="noopener">buy <span data-ticker>$ONE</span><svg viewBox="0 0 16 16" width="14" height="14"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+        <a class="btn lg ghost" href="#live">watch the clock</a>
+      </div>
+    </div>
+    <div class="figure reveal d2" id="figure">
+      <img src="/img/figure.webp" alt="A faceless figure with glowing eyes holding up one finger" width="708" height="724">
+      <i class="eye l"></i><i class="eye r"></i>
+      <div class="fig-fade"></div>
+    </div>
+  </section>
+
+  <!-- ROUND CONSOLE -->
+  <section class="wrap" id="live">
+    <div class="console reveal">
+      <div class="console-head">
+        <div class="ch-left"><span class="live-tag"><span class="dot"></span>LIVE</span><span class="muted">round</span><b class="mono" id="rNo">–</b></div>
+        <span class="status" id="rState">Connecting…</span>
+      </div>
+
+      <div class="console-body">
+        <div class="cell clockcell">
+          <div class="ring" id="ring">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="ring-bg" cx="60" cy="60" r="54"/>
+              <circle class="ring-fg" id="ringFg" cx="60" cy="60" r="54" pathLength="1000" transform="rotate(-90 60 60)"/>
+            </svg>
+            <div class="ring-in">
+              <div class="clock mono" id="clock">0:30</div>
+              <div class="clock-sub">left in round</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cell leadcell">
+          <p class="eyebrow">last buyer right now</p>
+          <div class="leader" id="leader">
+            <div class="who-empty" id="whoEmpty">
+              <div class="ghost-av"></div>
+              <div><b>Nobody yet.</b><span class="muted">One buy of <span class="minBuy">0.05 SOL</span>+ takes the spot.</span></div>
+            </div>
+          </div>
+          <div class="overtaken" id="overtaken" aria-live="polite"></div>
+        </div>
+
+        <div class="cell prizecell">
+          <p class="eyebrow">prize this round</p>
+          <div class="prize"><span class="num" id="pot">0</span><span class="unit">SOL</span></div>
+          <p class="muted sub" id="potUsd">&nbsp;</p>
+          <div class="mini">
+            <div><span class="muted">Buys</span><b class="mono" id="rBuys">0</b></div>
+            <div><span class="muted">Volume</span><b class="mono" id="rVol">0 SOL</b></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline">
+        <div class="tl-head"><span class="eyebrow">this round on-chain</span><span class="muted small">Every buy, placed by block time. Solid dots qualify.</span></div>
+        <div class="track" id="track">
+          <div class="track-fill" id="trackFill"></div>
+          <div class="track-now" id="trackNow"></div>
+          <div class="dots" id="dots"></div>
+        </div>
+        <div class="tl-axis mono" id="axis"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="wrap stats">
+    <div class="stat reveal"><p class="eyebrow">paid to last buyers</p><p class="val"><span id="kPaid">0</span><small>SOL</small></p><p class="muted small" id="kPaidUsd">&nbsp;</p></div>
+    <div class="stat reveal d1"><p class="eyebrow">rounds paid</p><p class="val"><span id="kRounds">0</span></p><p class="muted small">since launch</p></div>
+    <div class="stat reveal d2"><p class="eyebrow">biggest single win</p><p class="val"><span id="kBig">0</span><small>SOL</small></p><p class="muted small" id="kBigUsd">&nbsp;</p></div>
+    <div class="stat reveal d3"><p class="eyebrow">market cap</p><p class="val"><span id="kMc">–</span></p><p class="muted small" id="kMcSub">&nbsp;</p></div>
+  </section>
+
+  <!-- MARKET -->
+  <section class="wrap market" id="market">
+    <div class="panel chartpanel reveal">
+      <div class="panel-head">
+        <div><h2>market cap</h2><p class="muted small">1-minute candles, read from the chain</p></div>
+        <div class="seg" role="tablist"><button class="on" data-mode="area" type="button">Line</button><button data-mode="candle" type="button">Candles</button></div>
+      </div>
+      <div id="chart"><div class="empty-state"><div class="skeleton"></div><p class="muted">The chart starts with the first trade.</p></div></div>
+    </div>
+    <div class="panel tradepanel reveal d1">
+      <div class="panel-head"><div><h2>trades</h2><p class="muted small"><span class="dot sm"></span>streaming</p></div><span class="count mono" id="tCount"></span></div>
+      <div class="thead"><span>Trader</span><span>SOL</span><span>MC</span><span>Age</span></div>
+      <ol class="tlist" id="tlist"><li class="ph muted">Waiting for the first trade…</li></ol>
+    </div>
+  </section>
+
+  <!-- WINNERS -->
+  <section class="wrap" id="winners">
+    <div class="sect-head reveal">
+      <div><p class="kicker">winners</p><h2 class="sect">every round, on the record.</h2></div>
+      <p class="muted">Each payout links to its transaction on Solscan. Nothing here is typed in by hand.</p>
+    </div>
+    <div class="panel reveal d1">
+      <div class="wtable">
+        <div class="wrow wh"><span>Round</span><span>Last buyer</span><span>Winning buy</span><span>Won</span><span>Payout</span></div>
+        <div id="wlist"><div class="wempty muted">No rounds finished yet. The first one closes seconds after the first buy.</div></div>
+      </div>
+      <button class="wmore" id="wmore" type="button" hidden>Show all</button>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section class="wrap how" id="how">
+    <div class="sect-head reveal">
+      <div><p class="kicker">how it works</p><h2 class="sect">one buy. three steps.</h2></div>
+      <p class="muted">No sign-up, no wallet to connect here. You buy, the site reads the chain, the treasury pays.</p>
+    </div>
+    <div class="steps">
+      <article class="step reveal">
+        <div class="illus"><svg viewBox="0 0 220 110" aria-hidden="true"><rect x="20" y="28" width="180" height="54" rx="12" class="s-card"/><circle cx="48" cy="55" r="12" class="s-acc"/><rect x="70" y="47" width="70" height="7" rx="3.5" class="s-ink"/><rect x="70" y="59" width="44" height="6" rx="3" class="s-mute"/><rect x="152" y="44" width="34" height="22" rx="11" class="s-ink draw-in"/></svg></div>
+        <span class="n mono">01</span><h3>buy</h3><p>Buy <span data-ticker>$ONE</span> on pump.fun with at least <b class="minBuy">0.05 SOL</b>. The moment it lands, you're the last buyer.</p>
+      </article>
+      <article class="step reveal d1">
+        <div class="illus"><svg viewBox="0 0 220 110" aria-hidden="true"><line x1="20" y1="55" x2="200" y2="55" class="s-line"/><line x1="20" y1="55" x2="170" y2="55" class="s-prog draw"/><circle cx="60" cy="55" r="5" class="s-mute-f"/><circle cx="95" cy="55" r="7" class="s-mute-f"/><circle cx="130" cy="55" r="5" class="s-mute-f"/><circle cx="170" cy="55" r="9" class="s-acc pop"/><path d="M170 46V24h20l-5 6 5 6h-20" class="s-flag pop"/></svg></div>
+        <span class="n mono">02</span><h3>hold the spot</h3><p>If nobody buys after you before the clock hits zero, the round is yours. Any newer qualifying buy takes it.</p>
+      </article>
+      <article class="step reveal d2">
+        <div class="illus"><svg viewBox="0 0 220 110" aria-hidden="true"><rect x="22" y="34" width="56" height="42" rx="10" class="s-card"/><text x="50" y="60" class="s-t">fees</text><rect x="142" y="34" width="56" height="42" rx="10" class="s-card acc"/><text x="170" y="60" class="s-t acc">you</text><path d="M82 55h54" class="s-prog draw"/><path d="M128 49l8 6-8 6" class="s-arrow"/></svg></div>
+        <span class="n mono">03</span><h3>get paid</h3><p>Seconds after the round closes, the treasury claims the fees and sends you <b><span class="pct">80</span>%</b> in one transaction.</p>
+      </article>
+    </div>
+
+    <div class="split reveal">
+      <div class="split-copy">
+        <p class="kicker">where the fees go</p>
+        <h3>80% to the last buyer. 20% to buybacks and burns.</h3>
+        <p class="muted">The coin's creator fees are routed to the treasury on-chain and locked there. At the end of each round it claims them and pays the winner in the same transaction. The other 20% stays in the treasury and the team uses it to buy back and burn the coin. Its address is public, so anyone can check it.</p>
+        <p class="treasury" id="treasuryLine"></p>
+      </div>
+      <div class="bars" id="splitBars">
+        <div class="barrow"><div class="bl"><b>Last buyer</b><span class="mono"><span class="pct">80</span>%</span></div><div class="bt"><i class="bf w80"></i></div></div>
+        <div class="barrow"><div class="bl"><b>Buybacks &amp; burns</b><span class="mono" id="restPct">20%</span></div><div class="bt"><i class="bf w20"></i></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="wrap faq" id="faq">
+    <div class="sect-head reveal"><div><p class="kicker">faq</p><h2 class="sect">the rules, in full.</h2></div></div>
+    <div class="qa reveal d1">
+      <details><summary>When does a round end?<i></i></summary><p>Rounds run on the clock, every 30 seconds, non-stop: on the minute and the half minute. The next round starts the instant one ends.</p></details>
+      <details><summary>Who decides who bought last?<i></i></summary><p>The chain does. The winner is the last qualifying buy in a block timed before the round ends. The site waits a few seconds after each round so late-landing transactions are counted, then closes it.</p></details>
+      <details><summary>Why is there a minimum buy?<i></i></summary><p>So a dust buy can't snipe a round. Buys under <b class="minBuy">0.05 SOL</b> still count as trades but can't take the spot.</p></details>
+      <details><summary>How big is the prize?<i></i></summary><p><span class="pct">80</span>% of the creator fees claimed at the end of that round. More trading means a bigger prize.</p></details>
+      <details><summary>What happens to the other 20%?<i></i></summary><p>It stays in the treasury and is used to buy back the coin and burn it. The team does this by hand, and every buyback is an on-chain transaction from the public treasury address.</p></details>
+      <details><summary>What if nobody buys in a round?<i></i></summary><p>Nobody wins it, and its fees stay unclaimed and roll into the next round's prize.</p></details>
+      <details><summary>Can anyone be excluded?<i></i></summary><p>The developer wallet and the treasury itself can never win.</p></details>
+      <details><summary>Do I need to do anything to get paid?<i></i></summary><p>No. Payouts go to the wallet that made the winning buy. There is nothing to claim and no wallet to connect.</p></details>
+    </div>
+  </section>
+
+  <!-- END: the banner itself -->
+  <section class="wrap">
+    <div class="endcta reveal">
+      <img class="endbanner" src="/img/banner.webp" alt="one buy, thats all it takes" width="2172" height="724" loading="lazy">
+      <i class="eye l"></i><i class="eye r"></i>
+      <div class="endbar">
+        <div class="endclock mono" id="endClock">0:30</div>
+        <a class="btn lg" id="buyEnd" href="#" target="_blank" rel="noopener">buy <span data-ticker>$ONE</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap fbar">
+    <span class="brand small"><img src="/favicon.svg" alt="" width="22" height="22"><span data-name>one buy</span></span>
+    <span class="muted small">A memecoin. No promises, no roadmap. Trades and payouts happen on Solana; this page only shows them.</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" hidden></div>
+</body>
+</html>

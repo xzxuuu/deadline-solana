@@ -1,0 +1,27 @@
+{
+  "verifiedAt": "2026-10-02T13:32:49.826Z",
+  "localHealth": {
+    "ok": true,
+    "mode": "solana-local",
+    "programId": "21o5fdkHwzaneRWcXKVsLretZCEFvwL4veGqWmvFNDS2",
+    "rpcUrl": "http://127.0.0.1:18899",
+    "error": null
+  },
+  "checks": {
+    "allAppIdsPreserved": true,
+    "drawersDefaultClosed": true,
+    "buyAndSellQuotes": true,
+    "motionToggle": true,
+    "candleChart": true,
+    "archivedReceipt": true,
+    "phoneWidths": [
+      390,
+      320
+    ],
+    "countdownFits": true,
+    "horizontalOverflow": false,
+    "browserConsoleErrors": 0,
+    "syntax": true
+  },
+  "screenshot": "artifacts/matrix-homepage-simple.png"
+}

@@ -1,0 +1,218 @@
+{
+  "passed": true,
+  "checkedAt": "2026-10-09T13:35:16.717Z",
+  "app": "http://127.0.0.1:4317",
+  "checks": [
+    {
+      "label": "State, health, quote, and chart expose a healthy local Solana market",
+      "passed": true,
+      "durationMs": 17,
+      "programId": "21o5fdkHwzaneRWcXKVsLretZCEFvwL4veGqWmvFNDS2",
+      "mint": "2gtRamZXv6u4666LFcFZUFdbxMigK9H8vJ5MwuGJvfJz",
+      "rpcUrl": "http://127.0.0.1:18899/",
+      "initialHistoryCount": 26
+    },
+    {
+      "label": "Invalid amounts, wallets, sides, and slippage are rejected before signing",
+      "passed": true,
+      "durationMs": 24,
+      "rejectedRequests": 15
+    },
+    {
+      "label": "Cross-origin and cross-site trade requests are rejected",
+      "passed": true,
+      "durationMs": 3
+    },
+    {
+      "label": "The market and chain read routes answer, and the lab wallet script follows the mode",
+      "passed": true,
+      "durationMs": 14,
+      "walletScript": 200
+    },
+    {
+      "label": "A wallet-signed buy and sell go through the read routes and the lab relay, and a stale minimum is refused",
+      "passed": true,
+      "durationMs": 3617,
+      "buy": "3Dkvy4kYSF2HH1LL6bBduZyhqXeV9PEXzUZniZitYkEr4KDpjrSHuBMjr1diptvJfzjdZSjRhyW7iXVq5zewj3VK",
+      "sell": "5Q5G5CmpeazzgMzgmzYUA3BKsQdEetdtdmnLJ9XU1vDNUCRjweoAD7aLrcJJ4h1BvgQejHe8rk7PBReRB1DjASTY"
+    },
+    {
+      "label": "Static paths cannot expose local keys, server source, or traversal targets",
+      "passed": true,
+      "durationMs": 3,
+      "deniedPaths": [
+        "/.local/keys/trader-a.json",
+        "/server/index.mjs",
+        "/chain/client.mjs",
+        "/research/findings.json",
+        "/%2e%2e%2f.local%2fkeys%2ftrader-a.json",
+        "/%2e%2e%2fpackage.json",
+        "/..%2f..%2fetc%2fpasswd"
+      ]
+    },
+    {
+      "label": "The page carries the full content security policy and the anti-sniffing headers",
+      "passed": true,
+      "durationMs": 2
+    },
+    {
+      "label": "A confirmed 0.05 SOL buy qualifies and appears in returned server history",
+      "passed": true,
+      "durationMs": 486
+    },
+    {
+      "label": "A 0.01 SOL buy does not replace the most recent qualifying buyer",
+      "passed": true,
+      "durationMs": 1559,
+      "attempts": 1,
+      "round": 59717184,
+      "leader": "AfZVRXAetWfM1wkDJvmJX7DFc9ohXZSFMEX55jd3EUGB"
+    },
+    {
+      "label": "The acquired SPL tokens can sell for confirmed local SOL",
+      "passed": true,
+      "durationMs": 500
+    },
+    {
+      "label": "Concurrent API trades retain their individual amounts and confirmed receipts",
+      "passed": true,
+      "durationMs": 972
+    },
+    {
+      "label": "A reused requestId returns the earlier receipt, and a different trade under it is refused with 409",
+      "passed": true,
+      "durationMs": 473,
+      "requestId": "bind-mv10cr9q-5w0pqs",
+      "signature": "4wUqctaiHwEih7w1rV5tzwRSJsu3fUunPB5kHQwhaCraVpQ1G4b8QQXJH4e3AanW2nqgC9EBdpLJdjzd7APsTx5t"
+    },
+    {
+      "label": "A minimum received above the fresh output is refused before signing, and a malformed minimum is refused with 400",
+      "passed": true,
+      "durationMs": 7,
+      "rejectedAbove": "675762.812114"
+    },
+    {
+      "label": "Buyback is signed by the buyback authority alone, never by a trading wallet",
+      "passed": true,
+      "durationMs": 704,
+      "buybackSignature": "4rcM8nDobVdhepzWAFierkVicr2T81AsXLfqsQ4wnjvnUko3RZbQJ1qs5WnimbJocjh9feZBrgcQ3ssuZjqPAo2L",
+      "burned": 9495.486874
+    },
+    {
+      "label": "Chart and history are derived from the server-recorded confirmed trades",
+      "passed": true,
+      "durationMs": 1,
+      "persistedTestTrades": 6,
+      "publicHistoryCount": 35,
+      "candleCount": 15
+    }
+  ],
+  "receipts": [
+    {
+      "label": "qualifying buy",
+      "signature": "5KCwQ6FMuFHR4W8Cnut6yKNrPXydcZLABcuuaVoQbqFA4Fprz4NV4CkdtmjSLqrzt1fRFTaTHTTAgQTnaGpf59FR",
+      "wallet": 2,
+      "side": "buy",
+      "amount": 0.05,
+      "sol": 0.05,
+      "tokens": 1701880.124887,
+      "fee": 0.00015,
+      "qualifies": true,
+      "round": 59717184,
+      "confirmed": true,
+      "slot": 18821,
+      "rpcUrl": "http://127.0.0.1:18899/"
+    },
+    {
+      "label": "leader buy",
+      "signature": "5AL5TyreN7BTaKjDycT7osAiCkQu5x73V1kWHgmuDxiKc6rBRGxn4awxjWSbrB6KjGrbhDQRP9nutXEv59siPsSV",
+      "wallet": 2,
+      "side": "buy",
+      "amount": 0.05,
+      "sol": 0.05,
+      "tokens": 1696367.745451,
+      "fee": 0.00015,
+      "qualifies": true,
+      "round": 59717184,
+      "confirmed": true,
+      "slot": 18822,
+      "rpcUrl": "http://127.0.0.1:18899/"
+    },
+    {
+      "label": "subthreshold buy",
+      "signature": "3mYEsdhUBU37WNjy3poL7FTrzWGAa23EuHcGPaUF3ASEEEcYSjPezj1sRiHdsbYNhjbCd84kpq4soqYzBC8xFPF7",
+      "wallet": 3,
+      "side": "buy",
+      "amount": 0.01,
+      "sol": 0.01,
+      "tokens": 338614.419597,
+      "fee": 0.00003,
+      "qualifies": false,
+      "round": 59717184,
+      "confirmed": true,
+      "slot": 18824,
+      "rpcUrl": "http://127.0.0.1:18899/"
+    },
+    {
+      "label": "token sale",
+      "signature": "j87AgvdNumahY7TCUivBs9XDzPCFVNxW9mdqg5qtLY7WzoPADfReg5naPFhfRzXQ2qD9BddNFq35giWo37FAS14",
+      "wallet": 2,
+      "side": "sell",
+      "amount": 424091.936362,
+      "sol": 0.012448281,
+      "tokens": 424091.936362,
+      "fee": 0.000037457,
+      "qualifies": false,
+      "round": 59717184,
+      "confirmed": true,
+      "slot": 18825,
+      "rpcUrl": "http://127.0.0.1:18899/"
+    },
+    {
+      "label": "concurrent buy 1",
+      "signature": "UK8D9c2QBydJkaAYXr9GaGwjazjRuaPJjKNcFchVgYojspcfobZPoe48YZK1WuLG9orQnG8gYbhdMQuXrQ1LbtY",
+      "wallet": 2,
+      "side": "buy",
+      "amount": 0.011,
+      "sol": 0.011,
+      "tokens": 372524.680784,
+      "fee": 0.000033,
+      "qualifies": false,
+      "round": 59717184,
+      "confirmed": true,
+      "slot": 18826,
+      "rpcUrl": "http://127.0.0.1:18899/"
+    },
+    {
+      "label": "concurrent buy 2",
+      "signature": "2CzcvBkH2PCmmK1fdgguB2wewy6T6aiz6LiBpMX4xL6UQqgr6UDWkScGnvY2Ew6zgRaEp1iASVm6UJpu5HSgwJAZ",
+      "wallet": 3,
+      "side": "buy",
+      "amount": 0.012,
+      "sol": 0.012,
+      "tokens": 406088.013306,
+      "fee": 0.000036,
+      "qualifies": false,
+      "round": 59717185,
+      "confirmed": true,
+      "slot": 18827,
+      "rpcUrl": "http://127.0.0.1:18899/"
+    }
+  ],
+  "relayed": [
+    {
+      "label": "wallet-signed buy",
+      "signature": "3Dkvy4kYSF2HH1LL6bBduZyhqXeV9PEXzUZniZitYkEr4KDpjrSHuBMjr1diptvJfzjdZSjRhyW7iXVq5zewj3VK",
+      "wallet": "GxgnXiA1SVb7Ed9L42sujggQnbzogKa8CRoD4aZaB8bw",
+      "side": "buy",
+      "via": "lab-relay"
+    },
+    {
+      "label": "wallet-signed sell",
+      "signature": "5Q5G5CmpeazzgMzgmzYUA3BKsQdEetdtdmnLJ9XU1vDNUCRjweoAD7aLrcJJ4h1BvgQejHe8rk7PBReRB1DjASTY",
+      "wallet": "GxgnXiA1SVb7Ed9L42sujggQnbzogKa8CRoD4aZaB8bw",
+      "side": "sell",
+      "via": "lab-relay"
+    }
+  ]
+}

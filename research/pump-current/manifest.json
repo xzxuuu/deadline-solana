@@ -1,0 +1,26 @@
+{
+  "repository": "https://github.com/pump-fun/pump-public-docs",
+  "commit": "cb188ce08b5069196eef1f3e4a0c43b70099793b",
+  "commitDate": "2026-09-29T11:50:38Z",
+  "retrievedAt": "2026-10-02T11:39:51.489364+00:00",
+  "idls": {
+    "pump": {
+      "file": "pump.json",
+      "source": "https://raw.githubusercontent.com/pump-fun/pump-public-docs/cb188ce08b5069196eef1f3e4a0c43b70099793b/idl/pump.json",
+      "sha256": "ffe966c42f1af41652ee753fe2f1e3f7cd4077d7e6f49faf3138959c8b56064b",
+      "programId": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P"
+    },
+    "pump_amm": {
+      "file": "pump_amm.json",
+      "source": "https://raw.githubusercontent.com/pump-fun/pump-public-docs/cb188ce08b5069196eef1f3e4a0c43b70099793b/idl/pump_amm.json",
+      "sha256": "2091433899b07d003d98118ae6cd3c628960fd393b40710b6e15bce6d0e7f2d1",
+      "programId": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA"
+    },
+    "pump_fees": {
+      "file": "pump_fees.json",
+      "source": "https://raw.githubusercontent.com/pump-fun/pump-public-docs/cb188ce08b5069196eef1f3e4a0c43b70099793b/idl/pump_fees.json",
+      "sha256": "d87b52305fd6b2ec487d4ba1e08a49990c23fa9b8b76092b2097df0164fa3859",
+      "programId": "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+    }
+  }
+}

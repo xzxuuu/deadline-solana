@@ -1,0 +1,67 @@
+{
+  "testedAt": "2026-10-02T11:39:57.896Z",
+  "rpc": "https://api.mainnet-beta.solana.com",
+  "contextSlot": 452599276,
+  "curve": {
+    "address": "6P6Vsm9doZU6svHYVLR5FDrFu2w5rkEwDXbARg3h1CGe",
+    "owner": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+    "space": 151,
+    "virtualTokens": "1073000000000000",
+    "virtualQuote": "30000000007",
+    "realTokens": "793100000000000",
+    "realQuote": "7",
+    "supply": "1000000000000000",
+    "complete": false,
+    "creator": "BqJFg5SQ9KrCMAo7K1TL4HZYpdqqE2SFBBfizNUkwixD",
+    "isMayhem": false,
+    "isCashback": false,
+    "quoteMint": "11111111111111111111111111111111",
+    "creatorFeeBps": "0",
+    "isHolderReward": false
+  },
+  "sharing": {
+    "address": "BqJFg5SQ9KrCMAo7K1TL4HZYpdqqE2SFBBfizNUkwixD",
+    "owner": "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ",
+    "space": 1024,
+    "bump": 255,
+    "version": 2,
+    "status": "Active",
+    "mint": "ones1kqJL4mDsqExzaVYSgRZK1zAxNFQ8teuFkXAjW6",
+    "admin": "Ca8nUdfA3vUrGgJZ9ApfhuA2LndbdW6uZYwASzzc4SwM",
+    "adminRevoked": true,
+    "shareholders": [
+      {
+        "address": "8RR9GwNV4eHaX8N2kTwHsSyfCH9Jzvzuk3ktm3XxfVzf",
+        "bps": 10000
+      }
+    ]
+  },
+  "pool": {
+    "address": "ECfnuxM11R8Z34BtUFBpSqHySZ94845ybpxB1aiYHej5",
+    "exists": false,
+    "poolAuthority": "HMK1YRHaJPxu35wTUE7u3X62nkQb71XLVn14KneVnHTJ"
+  },
+  "vaults": [
+    {
+      "address": "CzjAYRkH4z5mEV9ehAmTv7cQ7FTLQ299CPpGbehTYxEE",
+      "exists": true,
+      "owner": "11111111111111111111111111111111",
+      "space": 0,
+      "lamports": 669567,
+      "rent": 650240,
+      "excessLamports": 19327,
+      "tokenAmount": null,
+      "mint": null,
+      "tokenOwner": null,
+      "nativeReserve": null
+    },
+    {
+      "address": "9NVKVXu5Gugm8yzzDe8uKkTjWaMHvBjaix9EkFoPXeNs",
+      "exists": false
+    },
+    {
+      "address": "DBcdjRGvh8mVJUHUfdtvj6bu13DANCEx9MJjqVqcUWCq",
+      "exists": false
+    }
+  ]
+}

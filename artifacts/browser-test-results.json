@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "checkedAt": "2026-10-02T11:19:23.155Z",
+  "theme": "Matrix inspired terminal",
+  "url": "http://127.0.0.1:4317",
+  "checks": [
+    "Connected local chain console updates from actual transaction history",
+    "WebMCP buy of 0.05 SOL took the leader spot",
+    "Automatic 80% payout confirmed for that buy",
+    "UI sell and full RPC receipt confirmed",
+    "Line and candle modes switch with accessible selection state",
+    "Narrow viewport has no page horizontal overflow; tables scroll inside containers",
+    "Temporary viewport reset to desktop"
+  ],
+  "buySignature": "mbmTXaDkLHvwvbnEatyDk1a9YGGT14nQk1MWC9PZ4MPjHyc97wKxrJjXd9gNvRU5ubECvbm1BQGtquz5XRXPZHY",
+  "payoutSignature": "2FeYE9UjjmMZKFRSwLJmJojsXUWX7YzZ4cUxXu9opBuCeTHvVXksM2ZYXthKoRjoYU4baxwMx68U2xXRavw7GHej",
+  "payoutSOL": 0.00012,
+  "sellSignature": "2SRwDFwoVa58oGGw3Lg46VUmfwF7SfkHBFQY9cgTrwfE81Yq69XmtKgBLEkRqt1yvtxX84j3zkBwES4573ydHoBJ",
+  "receiptSlot": 3062,
+  "screenshots": [
+    "matrix-desktop.jpg",
+    "matrix-receipt.jpg"
+  ],
+  "narrowViewport": {
+    "cssWidth": 278,
+    "documentWidth": 278,
+    "tableOverflow": "contained horizontal scroll"
+  }
+}

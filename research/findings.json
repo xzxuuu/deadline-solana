@@ -1,0 +1,159 @@
+{
+  "observed_at_utc": "2026-10-02T10:25:06.353471+00:00",
+  "site": "https://www.1buy.fun/",
+  "public_sources": {
+    "frontend": [
+      "https://www.1buy.fun/",
+      "https://www.1buy.fun/app.js",
+      "https://www.1buy.fun/style.css",
+      "https://www.1buy.fun/config.js",
+      "https://www.1buy.fun/admin.html"
+    ],
+    "api": [
+      "https://www.1buy.fun/api/config",
+      "https://www.1buy.fun/api/state",
+      "https://www.1buy.fun/api/chart"
+    ],
+    "pump_idl": "https://github.com/pump-fun/pump-public-docs/blob/main/idl/pump.json",
+    "pump_fees_idl": "https://github.com/pump-fun/pump-public-docs/blob/main/idl/pump_fees.json",
+    "rpc": "https://api.mainnet-beta.solana.com"
+  },
+  "chain": "Solana mainnet",
+  "accounts": {
+    "mint": {
+      "address": "ones1kqJL4mDsqExzaVYSgRZK1zAxNFQ8teuFkXAjW6",
+      "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "decimals": 6,
+      "whole_token_supply": 1000000000,
+      "mint_authority": null,
+      "freeze_authority": null,
+      "metadata_update_authority": null
+    },
+    "treasury": {
+      "address": "8RR9GwNV4eHaX8N2kTwHsSyfCH9Jzvzuk3ktm3XxfVzf",
+      "owner": "11111111111111111111111111111111",
+      "space": 0,
+      "signs_payouts": true
+    },
+    "sharing_config": {
+      "address": "BqJFg5SQ9KrCMAo7K1TL4HZYpdqqE2SFBBfizNUkwixD",
+      "owner": "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ",
+      "bump": 255,
+      "version": 2,
+      "status": "Active",
+      "admin": "Ca8nUdfA3vUrGgJZ9ApfhuA2LndbdW6uZYwASzzc4SwM",
+      "admin_revoked": true,
+      "shareholders": [
+        {
+          "address": "8RR9GwNV4eHaX8N2kTwHsSyfCH9Jzvzuk3ktm3XxfVzf",
+          "share_bps": 10000
+        }
+      ]
+    },
+    "bonding_curve": "6P6Vsm9doZU6svHYVLR5FDrFu2w5rkEwDXbARg3h1CGe",
+    "creator_fee_vault": "CzjAYRkH4z5mEV9ehAmTv7cQ7FTLQ299CPpGbehTYxEE",
+    "pump_program": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+    "pump_fees_program": "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+  },
+  "rules": {
+    "round_ms": 30000,
+    "round_anchor": "Unix epoch wall clock; every minute and half-minute",
+    "min_buy_sol": 0.05,
+    "winner_pct": 80,
+    "last_buy_basis": "Successful Pump trade event blockchain timestamp, before round end; exact tie-break unknown",
+    "no_qualifying_buy": "No winner and creator fees roll over",
+    "excluded_wallets": "Developer and treasury advertised; backend also has admin bans",
+    "payout_delay": "Observed paidAt approximately 13 seconds after boundary; exact grace logic unknown",
+    "remaining_20_pct": "Retained treasury, manual team buybacks and burns"
+  },
+  "verified_payout": {
+    "signature": "3yEBND282a1WrqzN75zuDue1WsmZWERpKrJbDdgNyYaZkpGk8F5nH9Fdzvyf2v7RiZrpB1p2fo3DC3h4X4KAhkF4",
+    "solscan": "https://solscan.io/tx/3yEBND282a1WrqzN75zuDue1WsmZWERpKrJbDdgNyYaZkpGk8F5nH9Fdzvyf2v7RiZrpB1p2fo3DC3h4X4KAhkF4",
+    "block_time": 1790936142,
+    "fee_lamports": 5597,
+    "treasury_signer": true,
+    "programs": [
+      "ComputeBudget111111111111111111111111111111",
+      "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "11111111111111111111111111111111"
+    ],
+    "claim_lamports": 10630857,
+    "payout_lamports": 8504685,
+    "winner": "aWbabAEcvknyty4e2b3FeWtTcGxdnn5gJ9eF3JerwZQ",
+    "logic": "Pump DistributeCreatorFees then SystemProgram.transfer in same transaction; payout=floor(claim*80/100). No custom contest program is present in this transaction."
+  },
+  "verified_winning_buy": {
+    "signature": "3RhRR5huSLE4U7nxu9s7ziHXJDVBmV7GZFrUBZcdQCoNhvQbBnw4ZpJ3WFwcBQ9oGqQ35fUoGRgUsztyvS9GLncS",
+    "event_timestamp": 1790936101,
+    "sol_amount_lamports": 1018095839,
+    "token_amount_units": 30091329015647,
+    "is_buy": true,
+    "route": "FLASH router calls Pump Buy; illustrates need to parse CPI events, not only top-level instructions",
+    "transaction_version": 1,
+    "required_rpc_max_supported_transaction_version": 1
+  },
+  "frontend": {
+    "framework": "Plain HTML/CSS/JavaScript",
+    "hosting": "Vercel (response header)",
+    "state_poll_ms": 1500,
+    "chart_poll_ms": 30000,
+    "clock_render_ms": 200,
+    "charts": "lightweight-charts 4.2.3",
+    "fonts": [
+      "Montserrat",
+      "Geist Mono"
+    ],
+    "buy_behavior": "Opens https://pump.fun/coin/<mint>; no wallet connect or local signing",
+    "chart_schema": [
+      "unix_seconds",
+      "open_mc_sol",
+      "high_mc_sol",
+      "low_mc_sol",
+      "close_mc_sol",
+      "volume_sol"
+    ],
+    "chart_quote": "MC multiplied by cached SOL/USD in frontend"
+  },
+  "admin_contract": {
+    "endpoint": "/api/admin/fees",
+    "auth_header": "x-admin-token",
+    "GET_fields": [
+      "vault",
+      "why",
+      "mint",
+      "ready",
+      "routed",
+      "route",
+      "balance_sol",
+      "claimable_sol",
+      "queue",
+      "locked",
+      "settings.paused",
+      "winner_pct",
+      "min_buy",
+      "dev"
+    ],
+    "POST_actions": [
+      "set-ca",
+      "routing-tx",
+      "routing-send",
+      "check-routing",
+      "reveal-vault",
+      "min-buy",
+      "set-dev",
+      "ban",
+      "unban",
+      "pause",
+      "resume",
+      "pay-now"
+    ],
+    "evidence": "Public admin.html; protected API never accessed and no credentials guessed"
+  },
+  "reconstruction_boundaries": [
+    "Original private backend source, persistence schema, indexer provider, exact chronological tie break, finality policy, grace period, and retry semantics were not publicly provided.",
+    "A functioning local reconstruction can implement the publicly advertised mechanics, own market and wallets, fee accrual and settlement. It should identify its own local chain/accounting and never describe local receipts as mainnet transactions.",
+    "Original behavior shown by public payout is backend-selected winner plus treasury signed transfer; original frontend and observed payouts do not establish autonomous trustless contest enforcement.",
+    "Actual live Pump creator fee integration would require own mint and creator authority/treasury, funded signer, Solana RPC/indexing, and setup of correct creator fee routes. Reusing original treasury is impossible without its owner key and unauthorized."
+  ],
+  "network_safety": "Read-only GET and Solana getTransaction/getMultipleAccounts calls; no signatures, no broadcasts, no admin API writes."
+}

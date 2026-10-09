@@ -1,0 +1,32 @@
+# One monitor pass (scripts/launch/monitor.mjs). It is read-only and needs no key. The timer below runs it every minute.
+# A non-zero exit marks the unit failed, which is what your alerting should watch (OnFailure=, a journald rule, or a
+# wrapper that pings a dead-man switch only when the run succeeds).
+#
+#   useradd --system --shell /usr/sbin/nologin deadline-monitor
+#   cp deploy/deadline-monitor.service deploy/deadline-monitor.timer /etc/systemd/system/
+#   systemctl daemon-reload && systemctl enable --now deadline-monitor.timer
+#
+# Edit ExecStart: the address after --expect-authority is the multisig vault address (or "none" once final), --keeper is the
+# keeper address, and --health-url is your public health URL. SOLANA_RPC_URL comes from the environment file.
+[Unit]
+Description=DEADLINE monitor (read-only checks)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=deadline-monitor
+Group=deadline-monitor
+WorkingDirectory=/opt/deadline
+EnvironmentFile=/etc/deadline/deadline.env
+ExecStart=/usr/bin/node scripts/launch/monitor.mjs --network ${DEADLINE_NETWORK} --program-id ${DEADLINE_PROGRAM_ID} --expect-authority CHANGE_ME --keeper CHANGE_ME --health-url https://deadline.example.com/api/health
+TimeoutStartSec=60
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+CapabilityBoundingSet=

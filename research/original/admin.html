@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>one buy admin</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --fg: #0d0d0d; --muted: #6b6b6b; --line: #ececec; --soft: #fafafa; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #fff; color: var(--fg); font: 15px/1.5 Inter, system-ui, sans-serif; }
+    main { max-width: 760px; margin: 0 auto; padding: 32px 16px 80px; }
+    h1 { font-size: 28px; letter-spacing: -.03em; margin: 0 0 4px; display: flex; align-items: center; gap: 10px; }
+    h1 img { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--line); }
+    h2 { font-size: 17px; margin: 0 0 4px; }
+    p.hint { color: var(--muted); margin: 0 0 12px; font-size: 14px; }
+    .card { border: 1px solid var(--line); border-radius: 18px; padding: 18px; margin-top: 14px; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    input { flex: 1; min-width: 220px; height: 42px; border: 1px solid var(--line); border-radius: 10px; padding: 0 12px; font: 14px ui-monospace, Menlo, monospace; }
+    button { height: 42px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--fg); background: var(--fg); color: #fff; font: 600 14px Inter, sans-serif; cursor: pointer; }
+    button.line { background: #fff; color: var(--fg); border-color: var(--line); }
+    code { font: 13px ui-monospace, Menlo, monospace; background: var(--soft); border: 1px solid var(--line); border-radius: 6px; padding: 2px 6px; word-break: break-all; }
+    dl { display: grid; grid-template-columns: 160px 1fr; gap: 8px 12px; margin: 0; }
+    dt { color: var(--muted); }
+    dd { margin: 0; }
+    .ok { color: #16794a; font-weight: 600; }
+    .bad { color: #b42318; font-weight: 600; }
+    .msg { margin-top: 10px; font-size: 14px; white-space: pre-wrap; }
+    .hidden { display: none; }
+    ol { padding-left: 20px; margin: 8px 0 0; }
+    ol li { margin: 4px 0; }
+  </style>
+</head>
+<body>
+<main>
+  <h1><img src="/favicon.svg" alt="">one buy admin</h1>
+  <p class="hint">Contract address, fee routing, rounds and payouts.</p>
+
+  <form class="card" id="gate">
+    <h2>Admin token</h2>
+    <div class="row"><input id="tok" type="password" placeholder="ADMIN_TOKEN" autocomplete="off"><button>Open</button></div>
+    <p class="msg bad" id="gmsg"></p>
+  </form>
+
+  <div id="app" class="hidden">
+    <div class="card">
+      <h2>Status</h2>
+      <dl id="status"><dt>Loading…</dt><dd></dd></dl>
+    </div>
+
+    <div class="card">
+      <h2>1. Contract address</h2>
+      <p class="hint">Updates the site instantly (Buy button, CA, chart, rounds). No redeploy needed. A NEW address wipes the old coin's trades and chart and restarts rounds from now.</p>
+      <div class="row"><input id="ca" placeholder="Coin contract address"><button id="setca">Save</button></div>
+      <p class="msg" id="camsg"></p>
+    </div>
+
+    <div class="card">
+      <h2>2. Route the creator fees to the treasury</h2>
+      <p class="hint">Skip this if the coin was launched with its creator fees already pointed at the treasury (just press <b>Check routing</b>). Otherwise, once after launch: open this page with the wallet that <b>created</b> the coin (Phantom) and press the button. It sends 100% of the creator fees to the treasury, which pays each round's last buyer. pump.fun locks this, so check it's right.</p>
+      <ol class="hint">
+        <li>Send the treasury ~0.02 SOL for network fees (address above).</li>
+        <li>Press <b>Sign fee routing</b> and approve in Phantom.</li>
+        <li>Wait for "Routed".</li>
+      </ol>
+      <div class="row"><button id="routego">Sign fee routing</button><button class="line" id="routecheck">Check routing</button></div>
+      <p class="msg" id="routemsg"></p>
+    </div>
+
+    <div class="card">
+      <h2>Treasury private key</h2>
+      <p class="hint">The key to the treasury wallet, to import into Phantom (Import private key). Anyone with it can spend the treasury, so never share it.</p>
+      <div class="row"><button class="line" id="reveal">Reveal private key</button></div>
+      <div class="msg" id="keyout"></div>
+    </div>
+
+    <div class="card">
+      <h2>3. Payouts</h2>
+      <p class="hint">Each 30-second round, the last buyer is paid 80% of the fees claimed at the end of it; 20% stays in the treasury for buybacks and burns (withdraw it with the treasury key below). Pause stops payouts (the fees roll over to the next unpaused round).</p>
+      <div class="row">
+        <button class="line" id="pause">Pause payouts</button>
+        <button class="line" id="resume">Resume payouts</button>
+        <button class="line" id="paynow">Run payouts now</button>
+      </div>
+      <p class="msg" id="paymsg"></p>
+    </div>
+
+    <div class="card">
+      <h2>4. Minimum buy</h2>
+      <p class="hint">Buys smaller than this don't count as the last buy (stops dust snipes). Applies from the next trade read.</p>
+      <div class="row"><input id="minbuy" type="number" step="0.01" min="0" placeholder="0.05"><button id="setmin">Save</button></div>
+      <p class="msg" id="minmsg"></p>
+    </div>
+
+    <div class="card">
+      <h2>5. Ban a wallet</h2>
+      <p class="hint">A banned wallet can't win (its round has no winner and the fees roll over), and a queued payout to it is cancelled.</p>
+      <div class="row"><input id="banw" placeholder="Wallet address"><button id="ban">Ban</button><button class="line" id="unban">Unban</button></div>
+      <p class="msg" id="banmsg"></p>
+    </div>
+
+    <div class="card">
+      <h2>6. Developer wallet</h2>
+      <p class="hint">The wallet the coin is launched from. Its buys never count as the last buy, so the dev can't win a round.</p>
+      <div class="row"><input id="devw" placeholder="Developer wallet address"><button id="setdev">Save</button></div>
+      <p class="msg" id="devmsg"></p>
+    </div>
+  </div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+let TOKEN = sessionStorage.getItem('lastbuy-admin') || '';
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+async function api(method, body) {
+  const r = await fetch('/api/admin/fees', { method, headers: { 'x-admin-token': TOKEN, 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+  const d = await r.json().catch(() => ({}));
+  if (r.status === 403) { lock('Wrong token.'); throw new Error('Access denied'); }
+  if (!r.ok) throw new Error(d.error || 'Failed');
+  return d;
+}
+function lock(msg) { TOKEN = ''; sessionStorage.removeItem('lastbuy-admin'); $('app').classList.add('hidden'); $('gate').classList.remove('hidden'); $('gmsg').textContent = msg || ''; }
+async function load() {
+  try {
+    const s = await api('GET');
+    $('gate').classList.add('hidden'); $('app').classList.remove('hidden');
+    const rows = [
+      ['Treasury', s.vault ? '<code>' + esc(s.vault) + '</code>' : '<span class="bad">' + esc(s.why) + '</span>'],
+      ['Contract address', s.mint ? '<code>' + esc(s.mint) + '</code>' : '<span class="bad">not set</span>'],
+      ['Fees routed', s.ready ? (s.routed ? '<span class="ok">Routed to treasury (' + esc(s.route) + ')</span>' : '<span class="bad">Not yet</span>') : '–'],
+      ['Treasury balance', s.ready ? s.balance_sol.toFixed(6) + ' SOL' : '–'],
+      ['Claimable fees', s.ready ? s.claimable_sol.toFixed(6) + ' SOL' : '–'],
+      ['Winners waiting', s.ready ? String(s.queue) : '–'],
+      ['Payouts', s.locked ? '<span class="bad">LOCKED (env PAYOUTS_LOCKED)</span>' : s.settings.paused ? '<span class="bad">Paused</span>' : '<span class="ok">On</span>'],
+      ['Winner share', s.ready ? s.winner_pct + '%' : '–'],
+      ['Minimum buy', s.min_buy + ' SOL'],
+      ['Developer wallet', s.dev ? '<code>' + esc(s.dev) + '</code> (can\'t win)' : '<span class="bad">not set</span>'],
+    ];
+    $('status').innerHTML = rows.map(([a, b]) => '<dt>' + a + '</dt><dd>' + b + '</dd>').join('');
+    if (s.mint && !$('ca').value) $('ca').value = s.mint;
+    if (!$('minbuy').value && document.activeElement !== $('minbuy')) $('minbuy').value = s.min_buy;
+  } catch (e) { if (TOKEN) $('gmsg').textContent = e.message; }
+}
+$('gate').onsubmit = (e) => { e.preventDefault(); TOKEN = $('tok').value.trim(); sessionStorage.setItem('lastbuy-admin', TOKEN); load(); };
+$('setca').onclick = async () => {
+  try { const d = await api('POST', { action: 'set-ca', mint: $('ca').value.trim() }); $('camsg').innerHTML = '<span class="ok">Saved.</span> ' + (d.mint ? 'The site now shows this CA.' : 'CA cleared.'); load(); }
+  catch (e) { $('camsg').innerHTML = '<span class="bad">' + esc(e.message) + '</span>'; }
+};
+// The creator's wallet signs through the Wallet Standard (Phantom); this page sends it.
+const WL = [];
+try {
+  const reg = { register: (...ws) => { ws.forEach((w) => { if (!WL.includes(w)) WL.push(w); }); return () => {}; } };
+  addEventListener('wallet-standard:register-wallet', (e) => { try { e.detail(reg); } catch {} });
+  dispatchEvent(new CustomEvent('wallet-standard:app-ready', { detail: reg }));
+} catch {}
+const b64 = (bytes) => { let s = ''; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode(...bytes.subarray(i, i + 0x8000)); return btoa(s); };
+$('routego').onclick = async () => {
+  const m = $('routemsg');
+  try {
+    m.textContent = 'Building the transaction…';
+    const r = await api('POST', { action: 'routing-tx' });
+    const w = WL.find((x) => x.features?.['standard:connect'] && x.features?.['solana:signTransaction']);
+    if (!w) throw new Error('No Solana wallet found in this browser. Install Phantom.');
+    const res = await w.features['standard:connect'].connect();
+    const acc = (res?.accounts || w.accounts || []).find((a) => a.address === r.creator);
+    if (!acc) throw new Error('Connect the wallet that created the coin: ' + r.creator);
+    if (!confirm('This permanently sends 100% of the coin creator fees to the treasury ' + r.vault + '. pump.fun locks it. Continue?')) { m.textContent = 'Cancelled.'; return; }
+    m.textContent = 'Approve in your wallet…';
+    const [o] = await w.features['solana:signTransaction'].signTransaction({ transaction: Uint8Array.from(atob(r.tx_b64), (c) => c.charCodeAt(0)), account: acc, chain: 'solana:mainnet' });
+    m.textContent = 'Sending…';
+    const s = await api('POST', { action: 'routing-send', tx_b64: b64(o.signedTransaction) });
+    m.innerHTML = 'Sent · <a href="https://solscan.io/tx/' + esc(s.signature) + '" target="_blank" rel="noopener">tx ↗</a> · checking…';
+    for (let i = 0; i < 20; i++) {
+      await new Promise((x) => setTimeout(x, 2000));
+      try { await api('POST', { action: 'check-routing' }); m.innerHTML = '<span class="ok">Routed: creator fees now go to the treasury.</span>'; load(); return; } catch {}
+    }
+    m.textContent = 'Sent, but not confirmed yet. Press Check routing in a minute.';
+  } catch (e) { m.innerHTML = '<span class="bad">' + esc(/reject|cancel|denied/i.test(e.message) ? 'You cancelled in your wallet.' : e.message) + '</span>'; }
+};
+$('routecheck').onclick = async () => {
+  try { await api('POST', { action: 'check-routing' }); $('routemsg').innerHTML = '<span class="ok">Routed: fees go to the treasury.</span>'; load(); }
+  catch (e) { $('routemsg').innerHTML = '<span class="bad">' + esc(e.message) + '</span>'; }
+};
+const act = (id, action) => ($(id).onclick = async () => {
+  try { const d = await api('POST', { action }); $('paymsg').textContent = d.log ? d.log.join('\n') : 'Done.'; load(); }
+  catch (e) { $('paymsg').innerHTML = '<span class="bad">' + esc(e.message) + '</span>'; }
+});
+$('reveal').onclick = async () => {
+  if (!confirm('Reveal the treasury private key? Anyone with it can spend the treasury. Make sure nobody can see your screen.')) return;
+  try {
+    const d = await api('POST', { action: 'reveal-vault' });
+    $('keyout').innerHTML = '<p><b>Address</b><br><code>' + esc(d.address) + '</code></p><p><b>Private key</b> (base58)<br><code id="pk">' + esc(d.secret) + '</code></p>' +
+      '<div class="row"><button id="copyk">Copy key</button><button class="line" id="hidek">Hide</button></div>';
+    $('copyk').onclick = async () => { try { await navigator.clipboard.writeText(d.secret); $('copyk').textContent = 'Copied'; } catch {} };
+    $('hidek').onclick = () => { $('keyout').innerHTML = ''; };
+  } catch (e) { $('keyout').innerHTML = '<span class="bad">' + esc(e.message) + '</span>'; }
+};
+$('setmin').onclick = async () => {
+  try { const d = await api('POST', { action: 'min-buy', sol: Number($('minbuy').value) }); $('minmsg').innerHTML = '<span class="ok">Saved: ' + d.min_buy + ' SOL.</span>'; load(); }
+  catch (e) { $('minmsg').innerHTML = '<span class="bad">' + esc(e.message) + '</span>'; }
+};
+$('setdev').onclick = async () => {
+  try { const d = await api('POST', { action: 'set-dev', wallet: $('devw').value.trim() }); $('devmsg').innerHTML = '<span class="ok">' + (d.dev ? 'Saved.' : 'Cleared.') + '</span>'; load(); }
+  catch (e) { $('devmsg').innerHTML = '<span class="bad">' + esc(e.message) + '</span>'; }
+};
+for (const a of ['ban', 'unban']) $(a).onclick = async () => {
+  try { await api('POST', { action: a, wallet: $('banw').value.trim() }); $('banmsg').innerHTML = '<span class="ok">' + (a === 'ban' ? 'Banned.' : 'Unbanned.') + '</span>'; }
+  catch (e) { $('banmsg').innerHTML = '<span class="bad">' + esc(e.message) + '</span>'; }
+};
+act('pause', 'pause'); act('resume', 'resume'); act('paynow', 'pay-now');
+if (TOKEN) load();
+setInterval(() => { if (TOKEN) load(); }, 15000);
+</script>
+</body>
+</html>

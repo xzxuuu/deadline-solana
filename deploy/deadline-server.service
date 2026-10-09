@@ -1,0 +1,63 @@
+# systemd unit for the DEADLINE public server.
+#
+#   useradd --system --home-dir /var/lib/deadline --shell /usr/sbin/nologin deadline
+#   install -d -o root -g root /opt/deadline        # the repository, installed with: npm ci --omit=dev (the files stay owned by root)
+#   install -d -m 0700 -o root -g root /etc/deadline
+#   install -m 0600 -o root -g root deploy/deadline.env.example /etc/deadline/deadline.env   # then edit it
+#   cp deploy/deadline-server.service /etc/systemd/system/ && systemctl daemon-reload && systemctl enable --now deadline-server
+#   systemd-analyze verify deadline-server.service && systemd-analyze security deadline-server   # review the exposure score
+#
+# systemd itself reads /etc/deadline/deadline.env (as root) and hands the variables to the service, so the service user needs no
+# access to that file, and it can hold the RPC key with mode 0600.
+# The server is read-only and holds no key. It does not need to write anywhere except its state directory.
+# NOT RUN ON LINUX WHEN WRITTEN. Start it with the hardening on, and if it fails to start, read journalctl -u deadline-server:
+# the options below are the first suspects (SystemCallFilter, RestrictAddressFamilies). Loosen one at a time, never all at once.
+[Unit]
+Description=DEADLINE public server (read-only)
+Documentation=file:///opt/deadline/docs/OPERATIONS.md
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=10
+
+[Service]
+Type=simple
+User=deadline
+Group=deadline
+WorkingDirectory=/opt/deadline
+EnvironmentFile=/etc/deadline/deadline.env
+ExecStart=/usr/bin/node server/index.mjs
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=20
+StateDirectory=deadline
+UMask=0077
+LimitNOFILE=4096
+
+# Hardening. MemoryDenyWriteExecute stays off because Node's JIT needs writable executable memory.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+ProtectProc=invisible
+RestrictSUIDSGID=true
+RestrictNamespaces=true
+RestrictRealtime=true
+LockPersonality=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged
+CapabilityBoundingSet=
+AmbientCapabilities=
+ReadWritePaths=/var/lib/deadline
+
+[Install]
+WantedBy=multi-user.target

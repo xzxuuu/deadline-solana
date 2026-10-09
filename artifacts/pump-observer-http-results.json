@@ -1,0 +1,36 @@
+{
+  "verifiedAt": "2026-10-02T12:12:50.482Z",
+  "checks": [
+    {
+      "path": "/observe",
+      "status": 200
+    },
+    {
+      "path": "/observer/app.js",
+      "status": 200
+    },
+    {
+      "path": "/.local/observer/observer.sqlite",
+      "status": 404
+    },
+    {
+      "path": "/.local/observer/state.json",
+      "status": 404
+    },
+    {
+      "path": "/pump/fees.mjs",
+      "status": 404
+    },
+    {
+      "path": "/api/observer",
+      "method": "POST",
+      "status": 404
+    }
+  ],
+  "readOnlyState": {
+    "events": 98,
+    "executionEnabled": false,
+    "actualPayoutCount": 0,
+    "fundingVerified": false
+  }
+}

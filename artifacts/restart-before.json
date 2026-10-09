@@ -1,0 +1,175 @@
+{
+  "signature": "2QieeW9VYq1k22tcwT8Vsoton4hjpPT7s6E7VBQPJx3YT9Uf4ScMQSkBCKdQ2HxMpMXyz17SPzRiWN3kPWSLZ6rc",
+  "receipt": {
+    "signature": "2QieeW9VYq1k22tcwT8Vsoton4hjpPT7s6E7VBQPJx3YT9Uf4ScMQSkBCKdQ2HxMpMXyz17SPzRiWN3kPWSLZ6rc",
+    "slot": 2152,
+    "blockTime": 1790938968,
+    "confirmed": true,
+    "error": null,
+    "fee": 0.000005,
+    "source": "local-rpc",
+    "logs": [
+      "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL invoke [1]",
+      "Program log: CreateIdempotent",
+      "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL consumed 4338 of 400000 compute units",
+      "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL success",
+      "Program 21o5fdkHwzaneRWcXKVsLretZCEFvwL4veGqWmvFNDS2 invoke [1]",
+      "Program 11111111111111111111111111111111 invoke [2]",
+      "Program 11111111111111111111111111111111 success",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+      "Program log: Instruction: Transfer",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 4645 of 386691 compute units",
+      "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+      "Program log: buy; lamports 12000000; tokens 408582048820; fee 36000",
+      "Program 21o5fdkHwzaneRWcXKVsLretZCEFvwL4veGqWmvFNDS2 consumed 15335 of 395662 compute units",
+      "Program 21o5fdkHwzaneRWcXKVsLretZCEFvwL4veGqWmvFNDS2 success"
+    ],
+    "instructions": [
+      {
+        "parsed": {
+          "info": {
+            "account": "H4QwwUKT26FnZwH9eNQeK6d7pH5pokN7KLjZahiwaA3w",
+            "mint": "AVj6RkWDz9ryCMww8YjKSY7FiUTaHkwQ5xj1BMUbXQbE",
+            "source": "CintUgTJeduxwrwTqBFSPtpYVPQzhTUioJjgZ3pa9DUs",
+            "systemProgram": "11111111111111111111111111111111",
+            "tokenProgram": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+            "wallet": "CintUgTJeduxwrwTqBFSPtpYVPQzhTUioJjgZ3pa9DUs"
+          },
+          "type": "createIdempotent"
+        },
+        "program": "spl-associated-token-account",
+        "programId": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+        "stackHeight": null
+      },
+      {
+        "accounts": [
+          "CintUgTJeduxwrwTqBFSPtpYVPQzhTUioJjgZ3pa9DUs",
+          "2TMmtncFvHZL31kerYieZkkhzxhrEWTqfh841AdN66kK",
+          "AVj6RkWDz9ryCMww8YjKSY7FiUTaHkwQ5xj1BMUbXQbE",
+          "6aQPecdJVydp4QuZZipPEBWvQYCSx3GBprR8WtcA5ah1",
+          "H4QwwUKT26FnZwH9eNQeK6d7pH5pokN7KLjZahiwaA3w",
+          "AfZVRXAetWfM1wkDJvmJX7DFc9ohXZSFMEX55jd3EUGB",
+          "11111111111111111111111111111111",
+          "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        ],
+        "data": "YdGeKpDhCoBh1ExmZ7w42B",
+        "programId": "21o5fdkHwzaneRWcXKVsLretZCEFvwL4veGqWmvFNDS2",
+        "stackHeight": null
+      }
+    ],
+    "balances": [
+      {
+        "address": "CintUgTJeduxwrwTqBFSPtpYVPQzhTUioJjgZ3pa9DUs",
+        "before": 99.90604472,
+        "after": 99.89403972,
+        "change": -0.012005
+      },
+      {
+        "address": "2TMmtncFvHZL31kerYieZkkhzxhrEWTqfh841AdN66kK",
+        "before": 0.698878614,
+        "after": 0.710878614,
+        "change": 0.012
+      }
+    ],
+    "preTokenBalances": [
+      {
+        "accountIndex": 2,
+        "mint": "AVj6RkWDz9ryCMww8YjKSY7FiUTaHkwQ5xj1BMUbXQbE",
+        "owner": "2TMmtncFvHZL31kerYieZkkhzxhrEWTqfh841AdN66kK",
+        "programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+        "uiTokenAmount": {
+          "amount": "768788599772611",
+          "decimals": 6,
+          "uiAmount": 768788599.772611,
+          "uiAmountString": "768788599.772611"
+        }
+      },
+      {
+        "accountIndex": 4,
+        "mint": "AVj6RkWDz9ryCMww8YjKSY7FiUTaHkwQ5xj1BMUbXQbE",
+        "owner": "CintUgTJeduxwrwTqBFSPtpYVPQzhTUioJjgZ3pa9DUs",
+        "programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+        "uiTokenAmount": {
+          "amount": "3227935016579",
+          "decimals": 6,
+          "uiAmount": 3227935.016579,
+          "uiAmountString": "3227935.016579"
+        }
+      }
+    ],
+    "postTokenBalances": [
+      {
+        "accountIndex": 2,
+        "mint": "AVj6RkWDz9ryCMww8YjKSY7FiUTaHkwQ5xj1BMUbXQbE",
+        "owner": "2TMmtncFvHZL31kerYieZkkhzxhrEWTqfh841AdN66kK",
+        "programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+        "uiTokenAmount": {
+          "amount": "768380017723791",
+          "decimals": 6,
+          "uiAmount": 768380017.723791,
+          "uiAmountString": "768380017.723791"
+        }
+      },
+      {
+        "accountIndex": 4,
+        "mint": "AVj6RkWDz9ryCMww8YjKSY7FiUTaHkwQ5xj1BMUbXQbE",
+        "owner": "CintUgTJeduxwrwTqBFSPtpYVPQzhTUioJjgZ3pa9DUs",
+        "programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+        "uiTokenAmount": {
+          "amount": "3636517065399",
+          "decimals": 6,
+          "uiAmount": 3636517.065399,
+          "uiAmountString": "3636517.065399"
+        }
+      }
+    ]
+  },
+  "mint": "AVj6RkWDz9ryCMww8YjKSY7FiUTaHkwQ5xj1BMUbXQbE",
+  "programId": "21o5fdkHwzaneRWcXKVsLretZCEFvwL4veGqWmvFNDS2",
+  "wallets": [
+    {
+      "index": 0,
+      "name": "Trader A",
+      "address": "LCJ3iS916LPNUW35yXdJLp8unSJztsSa82Dpzq9wvvC",
+      "sol": 99.778149697,
+      "tokens": 7699495.57809
+    },
+    {
+      "index": 1,
+      "name": "Trader B",
+      "address": "CPFNVzktNqe4cMVYyNxrLDWLdjnKe3RkZzv9xo2A9hxy",
+      "sol": 99.918757181,
+      "tokens": 2777171.35889
+    },
+    {
+      "index": 2,
+      "name": "Trader C",
+      "address": "AfZVRXAetWfM1wkDJvmJX7DFc9ohXZSFMEX55jd3EUGB",
+      "sol": 99.793029913,
+      "tokens": 7080195.488762
+    },
+    {
+      "index": 3,
+      "name": "Trader D",
+      "address": "CintUgTJeduxwrwTqBFSPtpYVPQzhTUioJjgZ3pa9DUs",
+      "sol": 99.89403972,
+      "tokens": 3636517.065399
+    },
+    {
+      "index": 4,
+      "name": "Creator",
+      "address": "J4rQ5xAXtfW4atqYPhYsKfa7vdCMWGyjo5LJDdysEMEd",
+      "sol": 199.16155248,
+      "tokens": 208658921.430575
+    },
+    {
+      "index": 5,
+      "name": "Treasury",
+      "address": "FjnVn7HaRtk7AzuFfoQtY9x4oPYGXYqgW7wfMZv6e5J9",
+      "sol": 99.94794572,
+      "tokens": 1753129.841026
+    }
+  ],
+  "realSol": 0.707444059,
+  "totalRewards": 0.002027142
+}

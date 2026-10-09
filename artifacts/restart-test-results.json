@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "checkedAt": "2026-10-02T11:12:16.860Z",
+  "signature": "2QieeW9VYq1k22tcwT8Vsoton4hjpPT7s6E7VBQPJx3YT9Uf4ScMQSkBCKdQ2HxMpMXyz17SPzRiWN3kPWSLZ6rc",
+  "receiptSource": "archived-rpc",
+  "slot": 2152,
+  "checks": [
+    "Program and mint persisted",
+    "Token balances and curve liquidity persisted",
+    "Total paid rewards persisted",
+    "Full confirmed RPC receipt survived validator and server restart"
+  ],
+  "note": "Keeper network fees can change the keeper SOL balance while it settles empty rounds."
+}

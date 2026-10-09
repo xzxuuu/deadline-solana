@@ -1,0 +1,17 @@
+[package]
+name = "onebuy-local"
+version = "0.1.0"
+edition = "2021"
+description = "Independent local Solana round rewards and SPL bonding curve demo"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[dependencies]
+solana-program = "=2.2.1"
+spl-token = { version = "=7.0.0", features = ["no-entrypoint"] }
+
+[profile.release]
+overflow-checks = true
+lto = "fat"
+codegen-units = 1

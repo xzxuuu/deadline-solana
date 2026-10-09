@@ -1,0 +1,63 @@
+# systemd unit for the DEADLINE keeper. The keeper settles expired rounds with one fee-payer key and does nothing else. It
+# never trades, never runs a buyback, and the key it holds is not the deployer, creator, treasury, or buyback key.
+#
+#   useradd --system --no-create-home --shell /usr/sbin/nologin deadline-keeper
+#   install -d -m 0700 -o deadline-keeper -g deadline-keeper /etc/deadline-keeper
+#   install -m 0600 -o deadline-keeper -g deadline-keeper keeper.json /etc/deadline-keeper/keeper.json
+#   (set KEEPER_KEYPAIR=/etc/deadline-keeper/keeper.json in /etc/deadline/deadline.env. systemd reads that file as root, so the
+#    keeper user needs no access to it, and the server user cannot read the keeper key.)
+#   cp deploy/deadline-keeper.service /etc/systemd/system/ && systemctl daemon-reload && systemctl enable --now deadline-keeper
+#
+# NOT RUN ON LINUX WHEN WRITTEN. If it fails to start, read journalctl -u deadline-keeper and loosen one hardening option at a time.
+#
+# The keeper exits with code 2 when it has failed to settle for KEEPER_FAIL_EXIT_SECONDS (default 300). Restart=on-failure
+# restarts it on any non-zero exit, and RestartForceExitStatus=2 restarts on that code even after a manual stop request.
+# Alert on the restarts (docs/OPERATIONS.md): a keeper that keeps exiting with code 2 needs a person.
+[Unit]
+Description=DEADLINE keeper (settles expired rounds)
+Documentation=file:///opt/deadline/docs/OPERATIONS.md
+After=network-online.target
+Wants=network-online.target
+# Never give up restarting: a stopped keeper stalls the game.
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=deadline-keeper
+Group=deadline-keeper
+WorkingDirectory=/opt/deadline
+EnvironmentFile=/etc/deadline/deadline.env
+ExecStart=/usr/bin/node scripts/keeper.mjs
+Restart=on-failure
+RestartForceExitStatus=2
+RestartSec=5
+TimeoutStopSec=20
+UMask=0077
+LimitNOFILE=1024
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+ProtectProc=invisible
+RestrictSUIDSGID=true
+RestrictNamespaces=true
+RestrictRealtime=true
+LockPersonality=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged
+CapabilityBoundingSet=
+AmbientCapabilities=
+# The keeper writes nothing. ProtectSystem=strict already makes /etc read-only, and the key file is read from /etc/deadline-keeper.
+
+[Install]
+WantedBy=multi-user.target

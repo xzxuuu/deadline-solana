@@ -1,0 +1,211 @@
+{
+  "testedAt": "2026-10-02T12:04:37.957Z",
+  "rpc": "https://api.mainnet-beta.solana.com/",
+  "mode": "read-only ephemeral simulation",
+  "broadcast": false,
+  "keypairsLoaded": false,
+  "allSignaturesZero": true,
+  "sigVerify": false,
+  "replaceRecentBlockhash": true,
+  "cacheUpdatedAt": "2026-10-02T12:02:59.927Z",
+  "discoverySlot": 452603726,
+  "mint": "ones1kqJL4mDsqExzaVYSgRZK1zAxNFQ8teuFkXAjW6",
+  "payer": "8RR9GwNV4eHaX8N2kTwHsSyfCH9Jzvzuk3ktm3XxfVzf",
+  "route": {
+    "kind": "shared",
+    "sharingConfig": "BqJFg5SQ9KrCMAo7K1TL4HZYpdqqE2SFBBfizNUkwixD",
+    "version": 2,
+    "admin": "Ca8nUdfA3vUrGgJZ9ApfhuA2LndbdW6uZYwASzzc4SwM",
+    "adminRevoked": true,
+    "shareholders": [
+      {
+        "address": "8RR9GwNV4eHaX8N2kTwHsSyfCH9Jzvzuk3ktm3XxfVzf",
+        "share_bps": 10000,
+        "bps": 10000
+      }
+    ]
+  },
+  "instructions": [
+    {
+      "programId": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "dataHex": "ffcb134ff444089f01",
+      "accounts": [
+        {
+          "address": "8RR9GwNV4eHaX8N2kTwHsSyfCH9Jzvzuk3ktm3XxfVzf",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "address": "ones1kqJL4mDsqExzaVYSgRZK1zAxNFQ8teuFkXAjW6",
+          "writable": false,
+          "signer": false
+        },
+        {
+          "address": "6P6Vsm9doZU6svHYVLR5FDrFu2w5rkEwDXbARg3h1CGe",
+          "writable": false,
+          "signer": false
+        },
+        {
+          "address": "BqJFg5SQ9KrCMAo7K1TL4HZYpdqqE2SFBBfizNUkwixD",
+          "writable": false,
+          "signer": false
+        },
+        {
+          "address": "CzjAYRkH4z5mEV9ehAmTv7cQ7FTLQ299CPpGbehTYxEE",
+          "writable": true,
+          "signer": false
+        },
+        {
+          "address": "11111111111111111111111111111111",
+          "writable": false,
+          "signer": false
+        },
+        {
+          "address": "Ce6TQqeHC9p8KetsN6JsjHK7UTZk7nasjjnr7XxXp9F1",
+          "writable": false,
+          "signer": false
+        },
+        {
+          "address": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+          "writable": false,
+          "signer": false
+        },
+        {
+          "address": "5wjFddknv7jVZ1jHMDT7fiBY5jVLfd5Bti3io83zFBPs",
+          "writable": true,
+          "signer": false
+        },
+        {
+          "address": "So11111111111111111111111111111111111111112",
+          "writable": false,
+          "signer": false
+        },
+        {
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "writable": false,
+          "signer": false
+        },
+        {
+          "address": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+          "writable": false,
+          "signer": false
+        },
+        {
+          "address": "8RR9GwNV4eHaX8N2kTwHsSyfCH9Jzvzuk3ktm3XxfVzf",
+          "writable": true,
+          "signer": false
+        }
+      ]
+    }
+  ],
+  "observedCurveVault": {
+    "address": "CzjAYRkH4z5mEV9ehAmTv7cQ7FTLQ299CPpGbehTYxEE",
+    "exists": true,
+    "lamports": "669567",
+    "rentExemptLamports": "650240",
+    "excessLamports": "19327"
+  },
+  "simulation": {
+    "slot": 452604823,
+    "err": null,
+    "fee": 5000,
+    "unitsConsumed": 24384,
+    "logs": [
+      "Program 6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P invoke [1]",
+      "Program log: Instruction: DistributeCreatorFeesV2",
+      "Program 11111111111111111111111111111111 invoke [2]",
+      "Program 11111111111111111111111111111111 success",
+      "Program data: pTeBcASzyijMnb9qAAAAAAv8VkWw9+ewIV9LckYD3wf4h95Phuo9Owv1mngeQ+QnT/Ntyk1izSJLekKodOUyfSbuYI0CH0J/4eJkGXgajpeg9EGRSnsCF2nwpvEyyO3+SkJUz16L7Z8xOcTTC43cBqvthj1C0k2x0OvzcRIA+gASH/sMzc6ZBMTIHmyNp+jcAQAAAG5DC82FndBJikK0Esf5q5478u75fA8O+WmWoq0DGeGgECd/SwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "Program 6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P invoke [2]",
+      "Program 6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P consumed 2149 of 178430 compute units",
+      "Program 6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P success",
+      "Program 6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P consumed 24384 of 200000 compute units",
+      "Program return: 6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P zJ2/agAAAAAL/FZFsPfnsCFfS3JGA98H+IfeT4bqPTsL9Zp4HkPkJ0/zbcpNYs0iS3pCqHTlMn0m7mCNAh9Cf+HiZBl4Go6XoPRBkUp7Ahdp8KbxMsjt/kpCVM9ei+2fMTnE0wuN3Aar7YY9QtJNsdDr83ESAPoAEh/7DM3OmQTEyB5sjafo3AEAAABuQwvNhZ3QSYpCtBLH+aueO/Lu+XwPDvlplqKtAxnhoBAnf0sAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+      "Program 6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P success"
+    ],
+    "changedBalances": [
+      {
+        "address": "8RR9GwNV4eHaX8N2kTwHsSyfCH9Jzvzuk3ktm3XxfVzf",
+        "beforeLamports": "7766394",
+        "afterLamports": "7780721",
+        "deltaLamports": "14327"
+      },
+      {
+        "address": "CzjAYRkH4z5mEV9ehAmTv7cQ7FTLQ299CPpGbehTYxEE",
+        "beforeLamports": "669567",
+        "afterLamports": "650240",
+        "deltaLamports": "-19327"
+      }
+    ],
+    "returnedAccounts": [
+      {
+        "address": "8RR9GwNV4eHaX8N2kTwHsSyfCH9Jzvzuk3ktm3XxfVzf",
+        "exists": true,
+        "owner": "11111111111111111111111111111111",
+        "lamports": "7780721",
+        "dataBytes": 0
+      },
+      {
+        "address": "CzjAYRkH4z5mEV9ehAmTv7cQ7FTLQ299CPpGbehTYxEE",
+        "exists": true,
+        "owner": "11111111111111111111111111111111",
+        "lamports": "650240",
+        "dataBytes": 0
+      },
+      {
+        "address": "5wjFddknv7jVZ1jHMDT7fiBY5jVLfd5Bti3io83zFBPs",
+        "exists": true,
+        "owner": "11111111111111111111111111111111",
+        "lamports": "0",
+        "dataBytes": 0
+      }
+    ],
+    "returnData": {
+      "data": [
+        "zJ2/agAAAAAL/FZFsPfnsCFfS3JGA98H+IfeT4bqPTsL9Zp4HkPkJ0/zbcpNYs0iS3pCqHTlMn0m7mCNAh9Cf+HiZBl4Go6XoPRBkUp7Ahdp8KbxMsjt/kpCVM9ei+2fMTnE0wuN3Aar7YY9QtJNsdDr83ESAPoAEh/7DM3OmQTEyB5sjafo3AEAAABuQwvNhZ3QSYpCtBLH+aueO/Lu+XwPDvlplqKtAxnhoBAnf0sAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+        "base64"
+      ],
+      "programId": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P"
+    },
+    "innerInstructions": [
+      {
+        "index": 0,
+        "instructions": [
+          {
+            "parsed": {
+              "info": {
+                "destination": "8RR9GwNV4eHaX8N2kTwHsSyfCH9Jzvzuk3ktm3XxfVzf",
+                "lamports": 19327,
+                "source": "CzjAYRkH4z5mEV9ehAmTv7cQ7FTLQ299CPpGbehTYxEE"
+              },
+              "type": "transfer"
+            },
+            "program": "system",
+            "programId": "11111111111111111111111111111111",
+            "stackHeight": 2
+          },
+          {
+            "accounts": [
+              "Ce6TQqeHC9p8KetsN6JsjHK7UTZk7nasjjnr7XxXp9F1"
+            ],
+            "data": "2M4dU3kSMN48Am3JGL5AYLK8dbXyBhx7Chtb5sABBLwsTQuZVPHuunC9Hs6xeVPzN4wfHkWzCTB5HopQWwLB9Hbv4NqFinPu5LQjZzPSoY9eNiTLYWFhzs1rotDmpAmrJV9c2Xq7PyevBhTrgEe6j1Mh1XnBjsKFQ9panLUy3AHztxJ3iWHvdH5e1MZmDMwCWApiufmAxxgt2UtALqDkLvrf2Azyt3BmrEaDcoGu9CokXxX5T4PK1EKmVxc9ut6n1FeBchPc3iaYkGbhZqJeox2Wp76mdcnfzUKJsckzVT2RXtX2ULksnB21oqR",
+            "programId": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+            "stackHeight": 2
+          }
+        ]
+      }
+    ]
+  },
+  "migrationRaceReview": {
+    "mode": "in-memory only, no RPC calls",
+    "fixture": "Captured real AMM event rewritten to canonical pool address and creator for the target mint",
+    "poolDiscoveredBeforeFence": false,
+    "blockedReason": "PumpSwap event references a pool without a verified mint configuration.",
+    "failedBatchLedgerUnchanged": true,
+    "failedBatchCheckpointAbsent": true,
+    "failedDecodeTransactionNotCached": true,
+    "refreshedPoolRetryPhase": "watching",
+    "refreshedPoolRetryEventCount": 1,
+    "coverageThrough": 1790941110
+  }
+}

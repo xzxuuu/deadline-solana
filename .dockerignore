@@ -1,0 +1,43 @@
+# Keys and local state never enter an image.
+.local
+launch-output
+**/keys
+**/*keypair*.json
+**/*-keypair.json
+**/id.json
+# Every other JSON file is excluded as well, so no keypair file can slip in under another name.
+# package.json and package-lock.json are the only JSON files the build needs.
+**/*.json
+!package.json
+!package-lock.json
+**/*.pem
+**/*.key
+**/*.seed
+**/*.mnemonic
+.env
+.env.*
+!.env.example
+
+# Build output and large trees the images do not use.
+node_modules
+artifacts
+contracts/onebuy/target
+contracts/**/target
+research
+pump
+config
+tests
+docs
+deploy
+observer-data
+.git
+.gitignore
+.dockerignore
+.DS_Store
+**/.DS_Store
+*.log
+**/.env
+**/.env.*
+**/keys/
+**/.local/
+**/.git/
