@@ -49,19 +49,22 @@ Binary: 130,272 bytes, sha256 54190a083e67509e25ac2afac3140231a200033ca5076ce3ea
 ## Drills
 
 1. **Keeper stopped for about three minutes.** Health went to 503 and named the keeper: "expired and unsettled for 196 seconds (limit 120). Check the keeper." After the keeper restarted, health returned to 200 and the keeper settled. PASS.
-2. Keeper cut off from the RPC: not run here. The exit-code-2 path is covered by tests/keeper.test.mjs.
-   PASS (drill 1) also covers the health path; this drill is still open.
-3. Server moved to a spare RPC: not run.
+2. **Keeper cut off from the RPC.** PASS. A local TLS relay carried the keeper's RPC traffic; killing it cut the keeper off. The keeper's first failed settlement was at 16:46:02 and it exited with code 2 at 16:47:30, after its failure window. A supervisor restarted it every 10 seconds, and each restart exited with code 1 at startup while the relay was down. Server health (direct to the RPC) went to 503 at 16:48:03 with "The round has been expired and unsettled for 122 seconds (limit 120). Check the keeper." Restoring the relay brought the keeper back at 16:48:16, and health returned to 200 at 16:48:23. The relay used a self-signed certificate for this test only.
+3. **Server moved to a spare RPC.** PASS. The server started on the public devnet RPC (https://api.devnet.solana.com); its genesis check passed and health returned ok. It then went back to Alchemy and was healthy again.
 4. Buyback signed with a trader key: PASS. It refused: "not the on-chain buyback authority", and sent nothing.
 5. Keeper balance low: PASS. With 0.004995 SOL the keeper logged "keeper balance is 0.004995 SOL, below 0.01 SOL. Fund it before the next round ends." Its balance was then restored, and it settled a round right after.
 
 ## Not done, or not met
 
-- Drill 2 (keeper cut off from the RPC) and drill 3 (server on a spare RPC) are still open.
+- The soak and drills ran on a public endpoint and a relay in this environment. A production run needs the real provider and your own monitoring.
 
 - **Real wallets.** Every trade was signed by a script that builds the same instructions the page builds. No browser wallet extension was used. Phantom, Solflare, and Backpack remain untested.
 - **Private buyback submission.** Not available on devnet. The tool warned, as designed.
 - **A real multisig.** Step 11 used a stand-in keypair as the new authority. A Squads or other multisig needs its own run.
+
+## Monitor check
+
+`scripts/launch/monitor.mjs` passed on devnet with all nine checks green (exit 0). With a wrong expected upgrade authority it failed with `FAIL upgrade-authority` and exit 1, which is the behaviour an alert needs.
 
 ## Findings from the run
 
