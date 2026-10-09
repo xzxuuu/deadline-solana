@@ -57,6 +57,6 @@ Binary: 130,272 bytes, sha256 54190a083e67509e25ac2afac3140231a200033ca5076ce3ea
 ## Findings from the run
 
 - **The public devnet RPC rate-limited everything.** Market creation, the buyback, and the verifier each hit HTTP 429. Each script stopped with a clear error. The mint-setup transaction and the initialize transaction had already landed. The retries resumed correctly and nothing was sent twice. A paid provider is required for a real launch. The runbook already says so.
-- **`create-market` resume leaves two signatures null in `market.json`** (`setupSignature`, `initializeSignature`). They were recovered from the logs for this record. The tool should record each signature as it lands. Fix planned.
+- **`create-market` resume leaves two signatures null in `market.json`** (`setupSignature`, `initializeSignature`). They were recovered from the logs for this record. The tool now records each signature as it lands, so a later failure cannot lose one.
 - **The public server and keeper ran without problems** once the RPC limits were cleared. The health check named the keeper correctly.
 - **The keeper's first run settled 25 rounds**, most of them rolled over, with no winner. The keeper's own fee cost is about 0.00005 SOL per settlement.

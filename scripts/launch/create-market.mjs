@@ -166,6 +166,8 @@ await run(async () => {
     setupSignature = await sendAndConfirm(connection, mintSetupInstructions({ deployer: deployerKey, mint, state: stateAddress, mintRent: await rent(MINT_SIZE) }),
       [deployer.keypair, mintKey.keypair], { ...sendOptions, label: 'mint setup' });
     console.log(`mint setup confirmed: ${setupSignature}`);
+    // Save the signature now: a later failure must not lose the record of a transaction that already landed.
+    record({ setupSignature });
     // Do not initialize over a setup that did not come out as planned.
     const after = await connection.getAccountInfo(mint, commitment);
     const parsed = after ? parseMint(after.data) : null;
@@ -179,6 +181,7 @@ await run(async () => {
     initializeInstruction({ programId, payer: deployerKey, mint, pool, creator, treasury, buybackAuthority: buybackKey }),
   ], [deployer.keypair, buyback.keypair], { ...sendOptions, label: 'initialize' });
   console.log(`initialize confirmed: ${initializeSignature}`);
+  record({ initializeSignature });
 
   console.log('\nChecking the new market:');
   const checks = new Checks();
