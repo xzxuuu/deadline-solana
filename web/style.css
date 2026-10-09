@@ -56,3 +56,6 @@
 .wallet-heading{flex-wrap:wrap}
 .quote b,.quote span:last-child{min-width:0;overflow-wrap:anywhere;text-align:right}
 .trade-submit{min-height:36px}
+
+/* Phones: stack the clock above the prize, so the countdown and the prize amount each get the full width. */
+@media(max-width:480px){.console-grid{grid-template-columns:minmax(0,1fr)}.prize-cell{margin:0;padding:22px 20px 26px;border-left:0;border-top:1px solid var(--line)}}

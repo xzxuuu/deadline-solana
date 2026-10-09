@@ -52,18 +52,27 @@ Properties of the units:
 | `DEADLINE_NETWORK` | `localnet`, `devnet`, or `mainnet-beta`. The RPC genesis hash is checked at start. | `localnet` |
 | `DEADLINE_PROGRAM_ID` | The program address. Required. | none |
 | `SOLANA_RPC_URL` | https on devnet and mainnet-beta. Required there. | none |
+| `DEADLINE_EXPLORER_BASE` | Explorer prefix for transaction links. `none` turns them off. | `https://explorer.solana.com` on devnet and mainnet-beta, none on localnet |
+| `DEADLINE_ALLOW_REMOTE_BIND` | Set to `1` to bind a non-loopback `HOST`. Needs public mode and `DEADLINE_PUBLIC_HOSTS`. | unset |
 | `PRIORITY_FEE_MICROLAMPORTS` | Priority fee on the keeper settlements, and shown to the page (0 to 5,000,000) | `0` |
 | `COMPUTE_UNIT_LIMIT` | Compute limit on the keeper settlements | `200000` |
 | `KEEPER_KEYPAIR` | Path to the keeper key file. Required in public mode. | none |
 | `KEEPER_POLL_MS` | Keeper poll floor | `1000` |
 | `KEEPER_HEARTBEAT_SECONDS` | Heartbeat log interval | `30` |
 | `KEEPER_FAIL_EXIT_SECONDS` | Exit with code 2 after failing this long | `300` |
+| `KEEPER_ATTEMPTS` | Settlement attempts per tick, each with a fresh blockhash (1 to 10) | `3` |
 | `HEALTH_OVERDUE_SECONDS` | Health reports 503 when a round has been unsettled this long | `120` |
 | `CHAIN_RATE_LIMIT_PER_MINUTE` | Per-client limit on `/api/chain/*` | `60` |
+| `RPC_TIMEOUT_MS` | Per-request deadline for chain reads and broadcasts (1 to 600000 ms) | `15000` |
+| `RPC_MAX_RETRIES` | Read retries on 429, 5xx, timeouts, and dropped connections (0 to 10) | `3` |
+| `RPC_RETRY_BASE_MS` | First backoff step, doubled each retry with jitter. `Retry-After` is honored (1 to 10000 ms) | `250` |
 | `STATE_REFRESH_MS` | How often the server reads the market from the RPC (250 to 60000) | `2000` in public mode |
 | `INDEX_MAX_SIGNATURES` | How far back the activity index reads signatures | `50000` |
 | `INDEX_PAGE_DELAY_MS`, `INDEX_TX_DELAY_MS` | Pauses between signature pages and between transaction reads. Raise them if the provider rate limits the index | `0` |
 | `DEADLINE_LOCAL_DIR` | Relocates the `.local` directory | `<repo>/.local` |
+| `OBSERVER_RPC_URL` | Read-only mainnet RPC for `npm run observe`. Never reuse `SOLANA_RPC_URL`. | `https://api.mainnet-beta.solana.com` |
+| `OBSERVER_POLL_MS` | Observer poll interval | `15000` |
+| `OBSERVER_DATA_DIR` | Observer state directory. The server and the observer must use the same value. | `<local directory>/observer` |
 
 ### Updating the server or keeper code
 
